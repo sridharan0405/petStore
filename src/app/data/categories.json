@@ -1,0 +1,180 @@
+[
+  {
+    "id": "FISH",
+    "name": "Fish",
+    "description": "Bring life to your aquarium with our vibrant collection of freshwater and marine species.",
+    "imageUrl": "https://img.freepik.com/free-photo/beautiful-fish-undersea_23-2150737797.jpg?w=360",
+    "products": [
+      {
+        "id": "FI-SW-01",
+        "name": "Angelfish",
+        "imageUrl": "https://t3.ftcdn.net/jpg/06/72/93/58/360_F_672935803_W6TwR7hqTclN78UdTAZuV7CYMnx6gF7t.jpg",
+        "items": [
+          { "id": "EST-1", "name": "Large Angelfish", "price": 16.50 },
+          { "id": "EST-2", "name": "Small Angelfish", "price": 16.50 }
+        ]
+      },
+      {
+        "id": "FI-SW-02",
+        "name": "Tiger Shark",
+        "imageUrl": "https://t3.ftcdn.net/jpg/03/39/46/78/360_F_339467870_lluJoa9vXpMfUtv9lROzmcDjCycSNADy.jpg",
+        "items": [
+          { "id": "EST-3", "name": "Toothless Tiger Shark", "price": 18.50 }
+        ]
+      },
+      {
+        "id": "FI-FW-01",
+        "name": "Koi",
+        "imageUrl": "https://t4.ftcdn.net/jpg/06/26/95/23/360_F_626952313_freNWkwBVq3j3vMU5liYXw5j0ZTzAnhS.jpg",
+        "items": [
+          { "id": "EST-4", "name": "Spotted Koi", "price": 18.50 },
+          { "id": "EST-5", "name": "Spotless Koi", "price": 18.50 }
+        ]
+      },
+      {
+        "id": "FI-FW-02",
+        "name": "Goldfish",
+        "imageUrl": "https://t4.ftcdn.net/jpg/01/23/64/91/360_F_123649189_IyivjVRvtm0nIXAm7ch0DO98bSGRNyOV.jpg",
+        "items": [
+          { "id": "EST-20", "name": "Adult Male Goldfish", "price": 5.50 },
+          { "id": "EST-21", "name": "Adult Female Goldfish", "price": 5.29 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "DOGS",
+    "name": "Dogs",
+    "description": "Find your new best friend among our selection of healthy, socialized puppies and young dogs.",
+    "imageUrl": "https://www.nylabone.com/-/media/project/oneweb/nylabone/images/dog101/10-intelligent-dog-breeds/golden-retriever-tongue-out.jpg?h=430&w=710&hash=7FEB820D235A44B76B271060E03572C7",
+    "products": [
+      {
+        "id": "K9-BD-01",
+        "name": "Bulldog",
+        "imageUrl": "https://t3.ftcdn.net/jpg/02/77/07/14/360_F_277071498_dWLfRH9M3Dd8EF3udv3WC56LPM9AyZQR.jpg",
+        "items": [
+          { "id": "EST-6", "name": "Male Adult Bulldog", "price": 18.50 },
+          { "id": "EST-7", "name": "Female Puppy Bulldog", "price": 18.50 }
+        ]
+      },
+      {
+        "id": "K9-PO-02",
+        "name": "Poodle",
+        "imageUrl": "https://t4.ftcdn.net/jpg/03/95/16/65/360_F_395166532_Ml9vqZptHIL5FX0Ik5GPYlcLOVNOvdy8.jpg",
+        "items": [
+          { "id": "EST-8", "name": "Male Puppy Poodle", "price": 155.00 }
+        ]
+      },
+      {
+        "id": "K9-DL-01",
+        "name": "Dalmation",
+        "imageUrl": "https://t3.ftcdn.net/jpg/19/21/03/46/360_F_1921034611_47ZjpmpPVAdG5Fz89tTJQREJzuPcL5WK.jpg",
+        "items": [
+          { "id": "EST-9", "name": "Spotless Male Puppy Dalmation", "price": 18.50 },
+          { "id": "EST-10", "name": "Spotted Female Puppy Dalmation", "price": 18.50 }
+        ]
+      },
+      {
+        "id": "K9-RT-01",
+        "name": "Golden Retriever",
+        "imageUrl": "https://t3.ftcdn.net/jpg/00/73/16/04/360_F_73160451_I2FGdVff7VQSMI9MA0DWZrOCi2lo7syG.jpg",
+        "items": [
+          { "id": "EST-28", "name": "Adult Female Golden Retriever", "price": 155.29 }
+        ]
+      },
+      {
+        "id": "K9-RT-02",
+        "name": "Labrador Retriever",
+        "imageUrl": "https://t3.ftcdn.net/jpg/02/77/17/46/360_F_277174663_xkqD2wSKofCxODzaV5R0wli59QEWLzU9.jpg",
+        "items": [
+          { "id": "EST-22", "name": "Adult Male Labrador", "price": 135.50 },
+          { "id": "EST-23", "name": "Adult Female Labrador", "price": 145.49 }
+        ]
+      },
+      {
+        "id": "K9-CW-01",
+        "name": "Chihuahua",
+        "imageUrl": "https://t4.ftcdn.net/jpg/14/84/86/97/360_F_1484869752_d2KV0QpdC16aSBHQWQmMiYVz8XrkVZyE.jpg",
+        "items": [
+          { "id": "EST-26", "name": "Adult Male Chihuahua", "price": 125.50 },
+          { "id": "EST-27", "name": "Female Puppy Chihuahua", "price": 155.29 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "REPTILES",
+    "name": "Reptiles",
+    "description": "Explore our fascinating range of cold-blooded companions. We offer healthy, captive-bred reptiles.",
+    "imageUrl": "https://www.animalspot.net/wp-content/uploads/2013/01/Reptile.jpg",
+    "products": [
+      {
+        "id": "RP-SN-01",
+        "name": "Rattlesnake",
+        "imageUrl": "https://t3.ftcdn.net/jpg/02/57/99/34/360_F_257993488_5dV9Y8rxr4BBJUDTnyK9DW2Pmd3C0jFw.jpg",
+        "items": [
+          { "id": "EST-11", "name": "Venomless Rattlesnake", "price": 18.50 },
+          { "id": "EST-12", "name": "Rattleless Rattlesnake", "price": 18.50 }
+        ]
+      },
+      {
+        "id": "RP-LI-02",
+        "name": "Iguana",
+        "imageUrl": "https://t4.ftcdn.net/jpg/04/42/21/53/360_F_442215363_xUvajCkz4im6RNRUIwKt2JZ11HrdBJEF.jpg",
+        "items": [
+          { "id": "EST-13", "name": "Green Adult Iguana", "price": 35.50 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "CATS",
+    "name": "Cats",
+    "description": "Discover elegant felines and playful kittens ready to join your family.",
+    "imageUrl": "https://www.thelandbetween.ca/wp-content/uploads/2020/01/cat-pouncing.-james-hammond-P9fCHAeqrDg-unsplash.jpg",
+    "products": [
+      {
+        "id": "FL-DSH-01",
+        "name": "Manx",
+        "imageUrl": "https://t4.ftcdn.net/jpg/01/70/75/39/360_F_170753912_IZMbQ0BhDsvpTrLFyofA0s6YGLXKwF94.jpg",
+        "items": [
+          { "id": "EST-14", "name": "Tailless Manx", "price": 58.50 },
+          { "id": "EST-15", "name": "With tail Manx", "price": 58.50 }
+        ]
+      },
+      {
+        "id": "FL-DLH-02",
+        "name": "Persian",
+        "imageUrl": "https://t4.ftcdn.net/jpg/04/80/67/75/360_F_480677506_QlQ92X7Jl4bncuakV4VU9TLcDgnqn6t6.jpg",
+        "items": [
+          { "id": "EST-16", "name": "Adult Female Persian", "price": 93.50 },
+          { "id": "EST-17", "name": "Adult Male Persian", "price": 93.50 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "BIRDS",
+    "name": "Birds",
+    "description": "Add song and color to your home with our feathered residents.",
+    "imageUrl": "https://www.thesprucepets.com/thmb/TmkFFYY06bbXzrRdVuHgGClvXi0=/2688x0/filters:no_upscale():strip_icc()/close-up-of-hand-holding-a-bird-1277291554-886920995ba54952b8105e128d859881.jpg",
+    "products": [
+      {
+        "id": "AV-CB-01",
+        "name": "Amazon Parrot",
+        "imageUrl": "https://t4.ftcdn.net/jpg/02/79/45/41/360_F_279454177_1DRsHya8lpqPualdzmHJl8pCSnKw6mAx.jpg",
+        "items": [
+          { "id": "EST-18", "name": "Adult Male Amazon Parrot", "price": 193.50 }
+        ]
+      },
+      {
+        "id": "AV-SB-02",
+        "name": "Finch",
+        "imageUrl": "https://t3.ftcdn.net/jpg/01/30/35/68/360_F_130356824_bD9o1uwdoUWcGS7adSWHS8knOsGmlx8D.jpg",
+        "items": [
+          { "id": "EST-19", "name": "Adult Male Finch", "price": 15.50 }
+        ]
+      }
+    ]
+  }
+]

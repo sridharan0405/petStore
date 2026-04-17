@@ -1,0 +1,229 @@
+:host {
+  --primary: #3da952;
+  --dark: #1e293b;
+  --light: #f8fafc;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: block;
+}
+
+.main-header {
+  background: rgba(255, 255, 255, 0.242); /* Semi-transparent white */
+  backdrop-filter: blur(50px); /* The frosted glass blur */
+  -webkit-backdrop-filter: blur(50px); /* For Safari support */
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+}
+
+.navbar {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 5%; 
+}
+
+/* Logo Container */
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.animal-icon {
+  font-size: 1.8rem;
+  color: var(--dark);
+  transition: var(--transition);
+}
+
+.brand-name {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--dark);
+  margin: 0;
+  letter-spacing: -0.5px;
+  transition: var(--transition);
+}
+
+.logo-container:hover .brand-name,
+.logo-container:hover .animal-icon {
+  color: var(--primary);
+}
+
+/* Nav Links (Categories) */
+.nav-links {
+  display: flex;
+  gap: 2.5rem; 
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #242425;
+  font-weight: 600;
+  font-size: 1.15rem; 
+  transition: var(--transition);
+}
+
+.nav-links a:hover, .active-link {
+  color: var(--primary);
+}
+
+/* Nav Actions (Search/Login/Cart) */
+.nav-actions {
+  display: flex;
+  gap: 2rem; 
+  align-items: center;
+}
+
+.nav-icon-link {
+  text-decoration: none;
+  color: var(--dark);
+  font-size: 1.5rem; 
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-icon-link:hover {
+  color: var(--primary);
+  transform: translateY(-2px); 
+}
+
+/* Content Area */
+.content-area {
+  min-height: calc(100vh - 70px);
+  background-color: var(--light);
+}
+
+.main-footer {
+  background-color: var(--dark); 
+  color: #f1f5f9; 
+  padding-top: 2rem; /* Reduced from 4rem */
+  margin-top: auto; 
+}
+
+.footer-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 5%;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr; 
+  gap: 1.5rem; /* Reduced from 3rem */
+  margin-bottom: 1.5rem; /* Reduced from 3rem */
+}
+
+.footer-section h3 {
+  color: white;
+  font-size: 1.1rem; /* Slightly smaller text */
+  margin-bottom: 0.8rem; /* Reduced margin */
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Brand Section */
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 0.5rem; /* Reduced margin */
+}
+
+.footer-logo i {
+  font-size: 1.5rem; /* Smaller paw icon */
+  color: var(--primary); 
+}
+
+.footer-logo h2 {
+  font-size: 1.5rem; /* Smaller brand text */
+  margin: 0;
+  color: white;
+  font-weight: 800;
+}
+
+.footer-description {
+  color: #94a3b8;
+  line-height: 1.5; /* Tighter line height */
+  max-width: 400px;
+  font-size: 0.9rem; /* Smaller description text */
+  margin: 0;
+}
+
+/* Quick Links */
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem; /* Tighter spacing between links */
+}
+
+.footer-links a {
+  color: #94a3b8;
+  text-decoration: none;
+  transition: var(--transition);
+  font-size: 0.9rem; /* Smaller link text */
+  cursor: pointer;
+}
+
+.footer-links a:hover {
+  color: var(--primary);
+  padding-left: 5px; 
+}
+
+/* Social Icons */
+.social-icons {
+  display: flex;
+  gap: 0.8rem; /* Tighter gap between circles */
+}
+
+.social-icons a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px; /* Smaller circles */
+  height: 34px;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+  border-radius: 50%;
+  text-decoration: none;
+  transition: var(--transition);
+  font-size: 1rem; /* Smaller icons inside circles */
+}
+
+.social-icons a:hover {
+  background-color: var(--primary);
+  transform: translateY(-3px);
+}
+
+/* Copyright Bottom Bar */
+.footer-bottom {
+  text-align: center;
+  padding: 1rem 5%; /* Thinner bottom bar */
+  background-color: rgba(0, 0, 0, 0.2); 
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer-bottom p {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 900px) {
+  .footer-container {
+    grid-template-columns: 1fr; 
+    gap: 2rem; /* Reduced mobile gap */
+  }
+}

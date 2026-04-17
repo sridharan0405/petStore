@@ -1,0 +1,32 @@
+<div class="category-detail-container">
+  @if (category) {
+    <header class="category-header">
+      <div class="header-left">
+        <button class="btn-back" [routerLink]="['/']">← Back to Categories</button>
+      </div>
+      
+      <div class="header-center">
+        <h1>{{ category.name }}</h1>
+        <span class="results-badge">{{ category.products.length }} Products</span>
+      </div>
+
+      <div class="header-right"></div>
+    </header>
+
+    <section class="products-section">
+      <div class="product-grid">
+        @for (product of category.products; track product.id) {
+          <div class="product-card" [routerLink]="['/category', category.id, product.id]">
+            <div class="product-image-wrapper">
+              <img [src]="product.imageUrl || 'https://via.placeholder.com/250'" [alt]="product.name">
+            </div>
+            
+            <div class="product-info">
+              <h4 class="product-name">{{ product.name }}</h4>
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+  }
+</div>

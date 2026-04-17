@@ -1,0 +1,224 @@
+:host {
+  --primary: #6cc37c;
+  --dark: #1e293b;
+  --light: #f8fafc;
+  --text-muted: #64748b;
+  --transition: all 0.3s ease;
+  display: block;
+  background-color: var(--light);
+  min-height: calc(100vh - 80px);
+}
+
+.detail-page-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 5%;
+}
+
+/* Breadcrumb / Back Navigation */
+.breadcrumb-nav {
+  margin-bottom: 2rem;
+  display: flex;
+}
+
+.btn-back {
+  background: white;
+  border: 1px solid #e2e8f0;
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  color: var(--dark);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02); /* Adds a very subtle shadow */
+}
+
+.btn-back:hover {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(108, 195, 124, 0.2); /* Custom green glow on hover! */
+}
+
+/* 2-Column Layout */
+.detail-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  background: white;
+  border-radius: 20px;
+  padding: 3rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+/* Image Side */
+.image-box {
+  background: var(--light);
+  border-radius: 16px;
+  height: 450px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  border: 1px solid #e2e8f0;
+}
+
+.image-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply; /* Helps remove white backgrounds from GIFs */
+}
+
+/* Info Side */
+.info-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.category-tag {
+  display: inline-block;
+  background: rgba(108, 195, 124, 0.15);
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  margin-bottom: 1rem;
+  align-self: flex-start;
+  letter-spacing: 1px;
+}
+
+.item-title {
+  font-size: 2.5rem;
+  color: var(--dark);
+  margin: 0 0 0.5rem 0;
+}
+
+.item-sku {
+  color: var(--text-muted);
+  margin: 0 0 2rem 0;
+  font-size: 0.95rem;
+}
+
+.price-block {
+  margin-bottom: 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.price-label {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+}
+
+.price-amount {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: var(--dark);
+}
+
+/* Purchase Actions */
+.purchase-actions {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.quantity-selector {
+  display: flex;
+  align-items: center;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.quantity-selector button {
+  background: transparent;
+  border: none;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--dark);
+  width: 45px;
+  height: 50px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.quantity-selector button:hover {
+  background: #f1f5f9;
+}
+
+.quantity-selector input {
+  width: 50px;
+  text-align: center;
+  border: none;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--dark);
+  pointer-events: none;
+}
+
+.btn-add-to-cart {
+  flex-grow: 1;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  transition: var(--transition);
+  box-shadow: 0 4px 15px rgba(108, 195, 124, 0.3);
+}
+
+.btn-add-to-cart:hover {
+  background: var(--dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(30, 41, 59, 0.2);
+}
+
+/* Generic Description */
+.description-block h3 {
+  font-size: 1.2rem;
+  color: var(--dark);
+  margin: 0 0 1rem 0;
+}
+
+.description-block p {
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* Responsive Stacking */
+@media (max-width: 900px) {
+  .detail-card {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 2rem;
+  }
+  
+  .image-box {
+    height: 350px;
+  }
+  
+  .purchase-actions {
+    flex-direction: column;
+  }
+  
+  .btn-add-to-cart {
+    padding: 1rem;
+  }
+}

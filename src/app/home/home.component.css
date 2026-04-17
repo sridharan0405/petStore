@@ -1,0 +1,165 @@
+:host {
+  --primary: #6cc37c;
+  --dark: #1e293b;
+  --light: hsl(0, 0%, 95%);
+  --text-muted: #404040;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: 'Inter', sans-serif;
+  display: block;
+  background-color: var(--light);
+}
+
+/* --- HERO SECTION --- */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Pushes top content up, bottom content down */
+  
+  /* Make it tall enough so the text doesn't overlap the animals */
+  min-height: 600px; 
+  
+  /* Background Image Setup */
+  background-image: url('C:\\Users\\2487364\\Downloads\\banner.png'); /* Verify your path */
+  background-size: cover;
+  background-position: center bottom; /* Keeps the animals pinned to the bottom */
+  background-repeat: no-repeat;
+}
+
+/* The Welcome Text */
+.hero-content-top {
+  text-align: center;
+  padding-top: 2rem; /* Spacing from the top edge/navbar */
+}
+
+.hero-content-top h1 {
+  font-size: 3rem;
+  color: rgb(52, 51, 51);
+  margin-bottom: 0.5rem;
+  
+}
+
+.hero-content-top p {
+  font-size: 1.25rem;
+  color: rgb(52, 51, 51);
+  font-weight: 500;
+  
+}
+
+/* The Explore Categories Text */
+.hero-content-bottom {
+  width: 96%;
+  margin: 0 auto;
+  padding-bottom: 1.2rem; /* Keeps it slightly off the exact bottom edge */
+  display: flex;
+  align-items: flex-end;
+}
+
+.section-title {
+  text-align: left;
+  margin: 0;
+  font-size: 2.25rem;
+  color: var(--dark);
+  /* Since this sits on the white part of your image, no text shadow is needed! */
+}
+
+/* --- MAIN CONTENT & CARDS --- */
+.full-width-container {
+  width: 96%;
+  margin: 0 auto; 
+  padding: 2rem 0 4rem 0;
+}
+
+.categories-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.category-card {
+  display: flex;
+  background: white;
+  border-radius: 40px;
+  overflow: hidden;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(15, 255, 63, 0.05);
+  transition: var(--transition);
+  cursor: pointer; 
+}
+
+.category-card:hover {
+  box-shadow: 0 15px 10px -5px rgba(80, 215, 111, 0.493);
+  transform: translateY(-2px); 
+}
+
+.image-side {
+  flex: 1.5; 
+  position: relative;
+  overflow: hidden; 
+}
+
+.image-side img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition); 
+}
+
+.category-card:hover .image-side img {
+  transform: scale(1.1);
+}
+
+.description-side {
+  flex: 3.5; 
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.description-side h3 {
+  font-size: 1.85rem;
+  margin: 0 0 1.25rem 0;
+  color: var(--dark);
+}
+
+.description {
+  color: var(--text-muted);
+  font-size: 1.15rem;
+  line-height: 1.7;
+  margin-bottom: 2.5rem;
+  display: block;
+}
+
+.btn-explore {
+  font-weight: 700;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  align-self: flex-start;
+  position: relative;
+}
+
+/* Responsive: Stack for tablet/mobile */
+@media (max-width: 900px) {
+  .hero {
+    min-height: 400px; /* Adjust height for smaller screens */
+  }
+  .category-card {
+    flex-direction: column;
+  }
+  .image-side {
+    height: 300px;
+    flex: none;
+  }
+  .image-side img {
+    position: relative;
+  }
+  .description-side {
+    flex: none;
+    padding: 2rem;
+  }
+}
