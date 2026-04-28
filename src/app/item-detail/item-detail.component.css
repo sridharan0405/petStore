@@ -22,13 +22,12 @@
 }
 
 .btn-back {
-  background: white;
+  background: var(--dark);
   border: 1px solid #e2e8f0;
   padding: 0.6rem 1.2rem;
   border-radius: 8px;
-  color: var(--dark);
+  color: var(--light);
   font-weight: 600;
-  font-size: 1rem;
   cursor: pointer;
   transition: var(--transition);
   box-shadow: 0 2px 4px rgba(0,0,0,0.02); /* Adds a very subtle shadow */
@@ -38,8 +37,9 @@
   background: var(--primary);
   color: white;
   border-color: var(--primary);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 10px rgba(108, 195, 124, 0.2); /* Custom green glow on hover! */
+  transform: scale(1.02);
+  box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.4);
+  
 }
 
 /* 2-Column Layout */

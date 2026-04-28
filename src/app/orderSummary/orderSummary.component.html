@@ -1,0 +1,88 @@
+<div class="summary-viewport">
+  <div class="invoice-container">
+    
+    <div class="invoice-branding">
+      <div class="logo">
+        <i class="fa-solid fa-paw"></i>
+        <span>JPetstore.</span>
+      </div>
+      <div class="receipt-label">Official Receipt</div>
+    </div>
+
+    <hr class="thick-divider">
+
+    <div class="essentials-grid">
+      <div class="essentials-block">
+        <span class="meta-label">Billed To</span>
+        <span class="meta-value">Alex Harrison</span>
+        <span class="meta-sub">alex.h@example.com</span>
+      </div>
+      <div class="essentials-block">
+        <span class="meta-label">Date Issued</span>
+        <span class="meta-value">{{ currentDateTime | date:'MMMM dd, yyyy' }}</span>
+      </div>
+      <div class="essentials-block text-right">
+        <span class="meta-label">Order Reference</span>
+        <span class="meta-value">#{{orderId}}</span>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+      <table class="modern-table">
+        <thead>
+          <tr>
+            <th>Item Description</th>
+            <th class="text-right">Product ID</th>
+            <th class="text-right">Price</th>
+            <th class="text-right">Qty</th>
+            <th class="text-right">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of items(); track item.id) {
+            <tr>
+              <td>
+                <div class="item-cell">
+                  <img [src]="item.imageUrl" alt="">
+                  <span class="item-name">{{ item.name }}</span>
+                </div>
+              </td>
+              <td class="text-right mono">{{ item.id }}</td>
+              <td class="text-right">{{ item.price | currency }}</td>
+              <td class="text-right">0{{ item.quantity }}</td>
+              <td class="text-right weight-700">{{ (item.price * item.quantity) | currency }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="financial-section">
+      <div class="shipping-info">
+        <span class="meta-label">Shipping Method</span>
+        <span class="meta-value"><i class="fa-solid fa-bolt"></i> Priority Express (Free)</span>
+      </div>
+      <div class="totals-bill">
+        <div class="bill-row">
+          <span>Subtotal</span>
+          <span>{{ subtotal() | currency }}</span>
+        </div>
+        <div class="bill-row">
+          <span>Tax</span>
+          <span>$0.00</span>
+        </div>
+        <div class="bill-row grand-total">
+          <span>Total Amount Paid</span>
+          <span>{{ subtotal() | currency }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="invoice-actions no-print">
+      <button class="btn-dark" [routerLink]="['/']">Continue Shopping</button>
+      <button class="btn-light" (click)="printPage()">
+        <i class="fa-solid fa-arrow-down-to-line"></i> Download Receipt
+      </button>
+    </div>
+  </div>
+</div>

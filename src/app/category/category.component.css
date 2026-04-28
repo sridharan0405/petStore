@@ -54,11 +54,11 @@
 }
 
 .btn-back {
-  background: white;
+  background: var(--dark);
   border: 1px solid #e2e8f0;
   padding: 0.6rem 1.2rem;
   border-radius: 8px;
-  color: var(--dark);
+  color: var(--light);
   font-weight: 600;
   cursor: pointer;
   transition: var(--transition);
@@ -68,7 +68,8 @@
   background: var(--primary);
   color: white;
   border-color: var(--primary);
-  transform: translateY(-2px);
+  transform: scale(1.02);
+  box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.4);
 }
 
 /* --- Product Grid & Cards --- */

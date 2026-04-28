@@ -1,7 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, ActivatedRoute } from '@angular/router';
 import categoriesData from '../data/categories.json';
+import { CartService } from '../cart/cart.service';
 
 interface Item { id: string; name: string; price: number; }
 interface Product { id: string; name: string; imageUrl: string; items: Item[]; }
@@ -15,6 +16,7 @@ interface Category { id: string; name: string; description: string; imageUrl: st
   styleUrls: ['./items.component.css']
 })
 export class ItemsComponent implements OnInit {
+  private cartService = inject(CartService);
   product: Product | undefined;
   items: Item[] = [];
   
@@ -42,6 +44,9 @@ export class ItemsComponent implements OnInit {
   }
 
   addToCart(item: Item): void {
-    alert(`${item.name} added to cart!`);
+    if(this.product){
+      this.cartService.addToCart(item, this.product.imageUrl);
+    }
+    
   }
 }

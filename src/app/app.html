@@ -19,12 +19,15 @@
       <a class="nav-icon-link" (click)="false" title="Search">
         <i class="fa-solid fa-magnifying-glass"></i>
       </a>
-      <a class="nav-icon-link" (click)="false" title="Login">
+      <a class="nav-icon-link" (click)="handleUserClick()" title="Login">
         <i class="fa-regular fa-user"></i>
       </a>
-      <a class="nav-icon-link" (click)="false" title="Cart">
-        <i class="fa-solid fa-cart-shopping"></i>
-      </a>
+      <a class="nav-icon-link cart-link" [routerLink]="['/cart']" title="Cart">
+    <i class="fa-solid fa-cart-shopping"></i>
+    @if (cartCount() > 0) {
+      <span class="cart-badge">{{ cartCount() }}</span>
+    }
+  </a>
     </div>
   </nav>
 </header>

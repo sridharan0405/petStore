@@ -22,11 +22,11 @@
 }
 
 .btn-back {
-  background: white;
-  border: 1px solid #e2e8f0;
+  background: var(--dark);
+  border: none;
   padding: 0.6rem 1.2rem;
   border-radius: 8px;
-  color: var(--dark);
+  color: var(--light);
   font-weight: 600;
   cursor: pointer;
   transition: var(--transition);
@@ -36,7 +36,8 @@
   background: var(--primary);
   color: white;
   border-color: var(--primary);
-  transform: translateY(-2px);
+  transform: scale(1.02);
+  box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.4);
 }
 
 .list-header {
@@ -171,7 +172,7 @@
 .item-price {
   font-size: 1.6rem;
   font-weight: 800;
-  color: var(--primary);
+  color: var(--dark);
   min-width: 90px;
   text-align: right;
 }
