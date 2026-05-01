@@ -15,7 +15,7 @@ import { MyOrdersComponent } from './myOrders/myOrders.component';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },
-  { path: 'category/:id', component: CategoryComponent },
+  { path: 'category/:categoryId', component: CategoryComponent },
   { path: 'category/:categoryId/:productId', component: ItemsComponent},
   { path: 'category/:categoryId/:productId/:itemId', component: ItemDetailComponent },
   {path:'login',component:LoginComponent},

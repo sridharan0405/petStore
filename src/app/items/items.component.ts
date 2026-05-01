@@ -1,12 +1,9 @@
-import { Component, OnInit, inject } from '@angular/core';
+// items.component.ts
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, ActivatedRoute } from '@angular/router';
-import categoriesData from '../data/categories.json';
 import { CartService } from '../cart/cart.service';
-
-interface Item { id: string; name: string; price: number; }
-interface Product { id: string; name: string; imageUrl: string; items: Item[]; }
-interface Category { id: string; name: string; description: string; imageUrl: string; products: Product[]; }
+import { VariantService } from '../services/variant.service';
 
 @Component({
   selector: 'app-items',
@@ -17,36 +14,41 @@ interface Category { id: string; name: string; description: string; imageUrl: st
 })
 export class ItemsComponent implements OnInit {
   private cartService = inject(CartService);
-  product: Product | undefined;
-  items: Item[] = [];
-  
-  // NEW: Store the category ID so the back button can use it
-  categoryId: string | null = null; 
+  private variantService = inject(VariantService);
+  private route = inject(ActivatedRoute);
 
-  constructor(private route: ActivatedRoute) {}
+  items = signal<any[]>([]);
+  product = signal<any>(null); 
+  categoryId = signal<string | null>(null);
+
+  readonly imageBaseUrl = 'http://localhost:8090/images/';
 
   ngOnInit(): void {
-    // NEW: Grab both IDs from the URL
-    this.categoryId = this.route.snapshot.paramMap.get('categoryId');
+    const categoryId = this.route.snapshot.paramMap.get('categoryId');
     const productId = this.route.snapshot.paramMap.get('productId');
-
-    const allCategories = categoriesData as Category[];
     
-    // Find the product data
-    for (const category of allCategories) {
-      const foundProduct = category.products.find(p => p.id === productId);
-      if (foundProduct) {
-        this.product = foundProduct;
-        this.items = foundProduct.items;
-        break;
-      }
+    this.categoryId.set(categoryId);
+
+    if (productId) {
+      // 1. Fetch Product Metadata
+      this.variantService.getProductById(productId).subscribe({
+        next: (prodData) => this.product.set(prodData),
+        error: (err) => console.error('Error fetching product:', err)
+      });
+
+      // 2. Fetch Variants
+      this.variantService.getVariantsByProductId(productId).subscribe({
+        next: (itemsData) => this.items.set(itemsData),
+        error: (err) => console.error('Error fetching variants:', err)
+      });
     }
   }
 
-  addToCart(item: Item): void {
-    if(this.product){
-      this.cartService.addToCart(item, this.product.imageUrl);
+  addToCart(item: any): void {
+    const prod = this.product();
+    if (prod) {
+      // Use the imageUrl from the product metadata
+      this.cartService.addToCart(item, prod.imageUrl);
     }
-    
   }
 }

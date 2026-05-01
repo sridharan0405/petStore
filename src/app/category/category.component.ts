@@ -1,8 +1,8 @@
-import { Component , OnInit} from '@angular/core';
+import { Component, OnInit} from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ActivatedRoute } from '@angular/router';
-import { RouterModule } from '@angular/router';
-import categories from '../data/categories.json';
+import { ActivatedRoute, RouterModule } from '@angular/router';
+import { ProductService } from '../services/product.service';
+import { signal } from '@angular/core';
 
 @Component({
   selector: 'app-category',
@@ -12,20 +12,35 @@ import categories from '../data/categories.json';
   styleUrl: './category.component.css'
 })
 export class CategoryComponent implements OnInit {
-  category: any;
+  products = signal<any[]>([]);
+  categoryId: string = '';
+  readonly imageBaseUrl = 'http://localhost:8090/images/';
 
-  constructor(private route: ActivatedRoute) {}
+  constructor(
+    private route: ActivatedRoute,
+    private productService: ProductService,
+  ) {}
 
   ngOnInit() {
-    // 1. Subscribe to params instead of using snapshot
     this.route.params.subscribe(params => {
-      const id = params['id'];
-      this.loadCategoryData(id);
+      const id = params['categoryId']; 
+      
+      if (id) {
+        this.categoryId = id;
+        this.loadProducts(this.categoryId);
+      }
     });
   }
 
-  loadCategoryData(id: String) {
-    // 3. Find the specific category from your JSON
-    this.category = categories.find(c => c.id == id);
+  loadProducts(id: string) {
+    this.productService.getProductsByCategory(id).subscribe({
+      next: (data) =>
+      {
+        this.products.set(data);
+      },
+      error:(err) => {
+        this.products.set([]);
+      }
+    })
   }
 }

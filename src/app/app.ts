@@ -1,9 +1,9 @@
-import { Component , inject, computed} from '@angular/core';
+import { Component, inject, computed, signal, OnInit } from '@angular/core';
 import { RouterOutlet, RouterLink, RouterLinkActive, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import categories from './data/categories.json';
 import { CartService } from './cart/cart.service';
+import { CategoryService } from './services/category.service'; // Import your service
 
 @Component({
   selector: 'app-root',
@@ -12,26 +12,30 @@ import { CartService } from './cart/cart.service';
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class AppComponent{
+export class AppComponent implements OnInit {
   private cartService = inject(CartService);
-  categories = categories;
+  private categoryService = inject(CategoryService); // Inject the service
+  
+  // Create a Signal to store categories
+  categories = signal<any[]>([]);
 
   constructor(private router: Router) {}
-  /**
-   * Logical gateway for the Profile Icon
-   */
-  handleUserClick(): void {
-    // We check the browser's local storage for our login flag
-    const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
 
+  ngOnInit(): void {
+    // Fetch data from API and update the signal
+    this.categoryService.getCategories().subscribe({
+      next: (data) => this.categories.set(data),
+      error: (err) => console.error('Error fetching categories:', err)
+    });
+  }
+
+  handleUserClick(): void {
+    const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
     if (isLoggedIn) {
-      // If true, send them to the Profile page
       this.router.navigate(['/profile']);
     } else {
-      // If false or null, send them to the Login page
       this.router.navigate(['/login']);
     }
-
   }
 
   cartCount = computed(() => 

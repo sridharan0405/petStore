@@ -3,18 +3,19 @@
     <h1>Welcome to Our Collection</h1>
     <p>Discover the best pets curated just for you.</p>
   </div>
-
-  <div class="hero-content-bottom">
-  </div>
+  <div class="hero-content-bottom"></div>
 </header>
 
 <main class="full-width-container">
-  <h2 class="section-title"> Explore Categories</h2>
+  <h2 class="section-title">Explore Categories</h2>
   <div class="categories-list">
-    @for (cat of categories; track cat.id) {
-      <div class="category-card" [routerLink]="['/category', cat.id]">
+    @for (cat of this.categories(); track $index) {
+      <div class="category-card" [routerLink]="['/category', cat.categoryId]" key=cat.categoryId>
         <div class="image-side">
-          <img [src]="cat.imageUrl || 'https://via.placeholder.com/300'" [alt]="cat.name">
+          <!-- Dynamically construct the full image path -->
+          <img 
+            [src]="cat.imageUrl ? imageBaseUrl + cat.imageUrl : 'https://via.placeholder.com/300'" 
+            [alt]="cat.name">
         </div>
         
         <div class="description-side">

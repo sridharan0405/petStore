@@ -1,11 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, ActivatedRoute } from '@angular/router';
-import categoriesData from '../data/categories.json';
-
-interface Item { id: string; name: string; price: number; }
-interface Product { id: string; name: string; imageUrl: string; items: Item[]; }
-interface Category { id: string; name: string; description: string; imageUrl: string; products: Product[]; }
+import { VariantService } from '../services/variant.service'; // Import your service
+import { CartService } from '../cart/cart.service';
 
 @Component({
   selector: 'app-item-detail',
@@ -15,42 +12,78 @@ interface Category { id: string; name: string; description: string; imageUrl: st
   styleUrls: ['./item-detail.component.css']
 })
 export class ItemDetailComponent implements OnInit {
-  item: Item | undefined;
-  product: Product | undefined;
-  category: Category | undefined;
-  quantity: number = 1;
+  private route = inject(ActivatedRoute);
+  private variantService = inject(VariantService); // Inject the existing service
+  private cartService = inject(CartService);
 
-  constructor(private route: ActivatedRoute) {}
+  // State Management with Signals
+  item = signal<any | null>(null);
+  product = signal<any>(null); 
+  quantity = signal<number>(1);
+  
+  // URL configurations
+  readonly imageBaseUrl = 'http://localhost:8090/images/';
+
+  // Route parameters
+  categoryId = '';
+  productId = '';
 
   ngOnInit(): void {
+    this.categoryId = this.route.snapshot.paramMap.get('categoryId') || '';
+    this.productId = this.route.snapshot.paramMap.get('productId') || '';
     const itemId = this.route.snapshot.paramMap.get('itemId');
-    const allCategories = categoriesData as Category[];
 
-    // Search through the nested JSON to find the exact item and its parents
-    for (const cat of allCategories) {
-      for (const prod of cat.products) {
-        const foundItem = prod.items.find(i => i.id === itemId);
-        if (foundItem) {
-          this.item = foundItem;
-          this.product = prod;
-          this.category = cat;
-          return; // Stop searching once we find it!
-        }
-      }
+    if (this.productId && itemId) {
+      this.variantService.getProductById(this.productId).subscribe({
+        next: (prodData) => this.product.set(prodData),
+        error: (err) => console.error('Error fetching product:', err)
+      });
+      this.fetchAndFilterItem(this.productId, itemId);
     }
   }
 
+  /**
+   * Uses your existing VariantService to fetch the list 
+   * and finds the specific item by ID.
+   */
+  fetchAndFilterItem(productId: string, itemId: string) {
+    this.variantService.getVariantsByProductId(productId).subscribe({
+      next: (variants: any[]) => {
+        const foundItem = variants.find(v => v.variantId === itemId);
+        console.log(foundItem)
+        if (foundItem) {
+          this.item.set(foundItem);
+        } else {
+          console.error('Item not found in variants list');
+        }
+      },
+      error: (err) => console.error('Error fetching variants:', err)
+    });
+  }
+
+  // Quantity Handlers
   increaseQuantity() {
-    if (this.quantity < 10) this.quantity++;
+    if (this.quantity() < 10) {
+      this.quantity.update(v => v + 1);
+    }
   }
 
   decreaseQuantity() {
-    if (this.quantity > 1) this.quantity--;
+    if (this.quantity() > 1) {
+      this.quantity.update(v => v - 1);
+    }
   }
 
+  // Cart Logic
   addToCart() {
-    if (this.item) {
-      alert(`Added ${this.quantity}x ${this.item.name} to cart!`);
+    const currentItem = this.item();
+    if (currentItem) {
+      const fullImageUrl = currentItem.imageUrl 
+        ? this.imageBaseUrl + currentItem.imageUrl 
+        : 'https://via.placeholder.com/250';
+        
+      this.cartService.addToCart(currentItem, fullImageUrl);
+      alert(`Added ${this.quantity()}x ${currentItem.name} to cart!`);
     }
   }
 }

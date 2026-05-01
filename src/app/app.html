@@ -6,9 +6,9 @@
     </div>
 
     <ul class="nav-links">
-      @for (cat of categories; track cat.id) {
+      @for (cat of categories(); track cat.id) {
         <li>
-          <a [routerLink]="['/category', cat.id]" routerLinkActive="active-link">
+          <a [routerLink]="['/category', cat.categoryId]" routerLinkActive="active-link">
             {{ cat.name }}
           </a>
         </li>
