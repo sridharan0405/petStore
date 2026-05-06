@@ -2,7 +2,6 @@ import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { CartService } from '../cart/cart.service';
-// Import the service
 import { AddressService } from '../services/address.service';
 
 @Component({
@@ -13,7 +12,6 @@ import { AddressService } from '../services/address.service';
   styleUrl: './orderConfirmation.component.css'
 })
 export class OrderConfirmationComponent implements OnInit {
-  // Inject the services
   private cartService = inject(CartService);
   private addressService = inject(AddressService);
 
@@ -27,15 +25,12 @@ export class OrderConfirmationComponent implements OnInit {
   showPopup = false;
 
   ngOnInit(): void {
-    // Load the latest data from the service
     this.billingAddress = this.addressService.getBilling();
     this.shippingAddress = this.addressService.getShipping();
   }
 
   confirmOrder() {
-    // Process payment/order here
-    this.showPopup = true;
-    this.cartService.clearCart(); 
+    this.showPopup = true; 
   }
 
   togglePopup() {

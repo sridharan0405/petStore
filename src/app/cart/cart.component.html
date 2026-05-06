@@ -10,7 +10,7 @@
   @if (cartItems().length > 0) {
     <div class="cart-content">
       <div class="rows-wrapper">
-        @for (item of cartItems(); track item.id) {
+        @for (item of cartItems(); track item.variantId) {
           <div class="item-row-card">
             <div class="item-image-wrapper">
               <img [src]="item.imageUrl" [alt]="item.name">
@@ -64,7 +64,7 @@
       <div class="empty-cart-icon">🛒</div>
       <h3>Your cart is empty</h3>
       <p>Looks like you haven't added anything yet.</p>
-      <button class="btn-back" [routerLink]="['/']" style="margin-top: 1rem;">Shop Now</button>
+      <button class="btn-back" [routerLink]="['/']">Shop Now</button>
     </div>
   }
 </div>

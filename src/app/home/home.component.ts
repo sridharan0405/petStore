@@ -2,7 +2,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { CategoryService } from '../services/category.service'; // Adjust path accordingly
+import { CategoryService } from '../services/category.service'; 
 import { signal } from '@angular/core';
 
 @Component({

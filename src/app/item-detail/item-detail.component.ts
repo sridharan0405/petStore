@@ -1,7 +1,7 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, ActivatedRoute } from '@angular/router';
-import { VariantService } from '../services/variant.service'; // Import your service
+import { VariantService } from '../services/variant.service'; 
 import { CartService } from '../cart/cart.service';
 
 @Component({
@@ -13,7 +13,7 @@ import { CartService } from '../cart/cart.service';
 })
 export class ItemDetailComponent implements OnInit {
   private route = inject(ActivatedRoute);
-  private variantService = inject(VariantService); // Inject the existing service
+  private variantService = inject(VariantService); 
   private cartService = inject(CartService);
 
   // State Management with Signals
@@ -42,10 +42,6 @@ export class ItemDetailComponent implements OnInit {
     }
   }
 
-  /**
-   * Uses your existing VariantService to fetch the list 
-   * and finds the specific item by ID.
-   */
   fetchAndFilterItem(productId: string, itemId: string) {
     this.variantService.getVariantsByProductId(productId).subscribe({
       next: (variants: any[]) => {
@@ -83,7 +79,6 @@ export class ItemDetailComponent implements OnInit {
         : 'https://via.placeholder.com/250';
         
       this.cartService.addToCart(currentItem, fullImageUrl);
-      alert(`Added ${this.quantity()}x ${currentItem.name} to cart!`);
     }
   }
 }

@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import addressData from '../data/address.json';
 
-// Define an interface for better type safety (optional but recommended)
+// Define an interface for better type safety
 export interface Address {
   firstName: string;
   lastName: string;
@@ -22,6 +22,8 @@ export class AddressService {
   // Initialize internal state with the static JSON data
   private billing: Address = { ...addressData.billingAddress };
   private shipping: Address = { ...addressData.shippingAddress };
+
+
 
   /**
    * Retrieves the current billing address object.
@@ -50,4 +52,15 @@ export class AddressService {
   updateShipping(newData: Partial<Address>): void {
     this.shipping = { ...this.shipping, ...newData };
   }
+
+  // Add these for your OrderSummaryComponent
+  getFullName(): string {
+    return `${this.billing.firstName} ${this.billing.lastName}`;
+  }
+
+  getEmail(): string {
+    return this.billing.email;
+  }
+
+
 }

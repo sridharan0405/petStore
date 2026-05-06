@@ -26,7 +26,7 @@
 
           <div class="entry-content">
             <div class="product-gallery">
-              @for (item of items(); track item.id) {
+              @for (item of items(); track item.variantId) {
                 <div class="product-thumb" [title]="item.name">
                   <img [src]="item.imageUrl" alt="">
                   <span class="qty-badge">{{ item.quantity }}</span>

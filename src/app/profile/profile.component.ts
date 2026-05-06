@@ -1,9 +1,20 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
-// Import your service
-import { AddressService } from '../services/address.service'; 
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { AddressService } from '../services/address.service';
+
+interface UserProfile {
+  userName: string;
+  email: string;
+  phNo: string;
+  address: string;
+  city: string;
+  state: string;
+  pincode: string;
+  country: string;
+}
 
 interface Order {
   id: string;
@@ -22,33 +33,38 @@ interface Order {
 export class ProfileComponent implements OnInit {
   profileForm!: FormGroup;
   orders: Order[] = [];
+  
+  userSignal = signal<UserProfile | null>(null);
 
-  // Inject AddressService here
+  private profileApi = 'http://localhost:8090/api/user/me';
+  private updateUrl = 'http://localhost:8090/api/user/update';
+
   constructor(
     private fb: FormBuilder, 
     private router: Router,
+    private http: HttpClient,
     private addressService: AddressService 
   ) {}
 
   ngOnInit(): void {
     const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+    
     if (!isLoggedIn) {
       this.router.navigate(['/login']);
       return;
     }
 
     this.initForm();
-    this.loadData();
+    this.fetchUserProfile();
+    this.loadOrders();
   }
 
   initForm(): void {
     this.profileForm = this.fb.group({
-      firstName: ['', Validators.required],
-      lastName: ['', Validators.required],
-      email: [''], // Email is often handled separately from address
+      userName: ['', Validators.required],
+      email: ['', [Validators.required, Validators.email]],
       phone: [''],
-      address1: ['', Validators.required],
-      address2: [''],
+      address: ['', Validators.required],
       city: ['', Validators.required],
       state: ['', Validators.required],
       zip: ['', Validators.required],
@@ -56,13 +72,45 @@ export class ProfileComponent implements OnInit {
     });
   }
 
-  loadData(): void {
-    // Fetch data from the service
-    const billingData = this.addressService.getBilling();
+  fetchUserProfile(): void {
+    const token = localStorage.getItem('token');
     
-    // Patch the form with data from the service
-    this.profileForm.patchValue(billingData);
+    if (!token) {
+      this.onLogout();
+      return;
+    }
 
+    const headers = new HttpHeaders({
+      'Authorization': `Bearer ${token}`
+    });
+
+    this.http.get<UserProfile>(this.profileApi, { headers }).subscribe({
+      next: (userData) => {
+        this.userSignal.set(userData);
+        const data = this.userSignal();
+        if (data) {
+          this.profileForm.patchValue({
+            userName: data.userName,
+            email: data.email,
+            phone: data.phNo,
+            address: data.address,
+            city: data.city,
+            state: data.state,
+            zip: data.pincode,
+            country: data.country
+          });
+        }
+      },
+      error: (err) => {
+        console.error('Error fetching profile:', err);
+        if (err.status === 403 || err.status === 401) {
+          this.onLogout();
+        }
+      }
+    });
+  }
+
+  loadOrders(): void {
     this.orders = [
       { id: 'ORD-1001', date: '2024-04-10', total: 45.99, status: 'Delivered' },
       { id: 'ORD-1042', date: '2024-04-15', total: 120.50, status: 'Shipped' },
@@ -72,11 +120,48 @@ export class ProfileComponent implements OnInit {
 
   onUpdateProfile(): void {
     if (this.profileForm.valid) {
-      // Update the service with the new form values
-      this.addressService.updateBilling(this.profileForm.value);
+      const token = localStorage.getItem('token');
       
-      console.log('Service state updated:', this.addressService.getBilling());
-      alert('Account Information Successfully Updated!');
+      if (!token) {
+        this.onLogout();
+        return;
+      }
+
+      const headers = new HttpHeaders({
+        'Authorization': `Bearer ${token}`
+      });
+
+      const formData = this.profileForm.value;
+
+      const payload = {
+        userName: formData.userName,
+        password: "", 
+        email: formData.email,
+        phNo: formData.phone,
+        address: formData.address, 
+        city: formData.city,
+        pincode: formData.zip,      
+        state: formData.state,
+        country: formData.country
+      };
+
+      this.http.put(this.updateUrl, payload, { headers, responseType: 'text' }).subscribe({
+        next: (response) => {
+          console.log('Update Success:', response);
+          alert('Account Information successfully updated!');
+          this.fetchUserProfile(); 
+        },
+        error: (err) => {
+          console.error('Update failed:', err);
+          if (err.status === 403 || err.status === 401) {
+            alert('Unauthorized: Session might have expired.');
+            this.onLogout();
+          } else {
+            alert('Failed to update profile. Please check console for details.');
+          }
+        }
+      });
+
     } else {
       this.profileForm.markAllAsTouched();
     }
@@ -84,7 +169,8 @@ export class ProfileComponent implements OnInit {
 
   onLogout(): void {
     localStorage.removeItem('isLoggedIn');
+    localStorage.removeItem('token');
     localStorage.removeItem('username');
-    this.router.navigate(['/']);
+    this.router.navigate(['/login']);
   }
 }

@@ -1,19 +1,20 @@
 :host {
   /* Design Tokens */
+  --primary: #4b2406;
+  --dark: #a65d2a;
+  --secondary: #FCF3E2;
+  --light: #f8fafceb;
   --bg-color: #fcfcfd;
   --surface: #ffffff;
-  --primary: #10b981;
-  --dark: #0f172a;
   --slate-500: #64748b;
   --border-subtle: #f1f5f9;
   --shadow-premium: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 10px 15px -3px rgba(0, 0, 0, 0.03);
   
   display: block;
-  background-color: var(--bg-color);
   min-height: 100vh;
   padding: 4rem 1.5rem;
   font-family: 'Inter', -apple-system, sans-serif;
-  color: var(--dark);
+  color: var(--primary);
 }
 
 .content-container {
@@ -37,7 +38,7 @@
 }
 
 .header-text p {
-  color: var(--slate-500);
+  color: var(--dark);
   font-size: 1.1rem;
 }
 

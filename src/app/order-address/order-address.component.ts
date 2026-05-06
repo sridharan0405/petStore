@@ -2,8 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
-
-// Import the service
 import { AddressService } from '../services/address.service';
 
 @Component({
@@ -16,7 +14,6 @@ import { AddressService } from '../services/address.service';
 export class OrderAddressComponent implements OnInit {
   orderForm!: FormGroup;
 
-  // Inject the service here
   constructor(
     private fb: FormBuilder, 
     private router: Router, 
@@ -39,13 +36,11 @@ export class OrderAddressComponent implements OnInit {
       shipToDifferentAddress: [false]
     });
 
-    // Populate form using the service
     this.orderForm.patchValue(this.addressService.getBilling());
   }
 
   onContinue() {
     if (this.orderForm.valid) {
-      // Save changes to the service
       this.addressService.updateBilling(this.orderForm.value);
       
       const needsShipping = this.orderForm.get('shipToDifferentAddress')?.value;
@@ -53,7 +48,6 @@ export class OrderAddressComponent implements OnInit {
       if (needsShipping) {
         this.router.navigate(['/cart/order-address/shipping-address']);
       } else {
-        // If not shipping to a different address, ensure shipping address matches billing
         this.addressService.updateShipping(this.orderForm.value);
         this.router.navigate(['/cart/orderConfirmation']);
       }

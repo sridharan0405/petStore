@@ -2,8 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
-
-// Import the service
 import { AddressService } from '../services/address.service';
 
 @Component({
@@ -16,7 +14,6 @@ import { AddressService } from '../services/address.service';
 export class ShippingAddressComponent implements OnInit {
   shippingForm!: FormGroup;
 
-  // Inject the service
   constructor(
     private fb: FormBuilder, 
     private router: Router, 

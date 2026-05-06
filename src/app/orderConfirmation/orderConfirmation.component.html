@@ -13,7 +13,7 @@
           <h3>Items to be Ordered</h3>
         </div>
         <div class="items-list">
-          @for (item of items(); track item.id) {
+          @for (item of items(); track item.variantId) {
             <div class="item-row">
               <img [src]="item.imageUrl" [alt]="item.name" class="mini-thumb">
               <div class="item-info">
@@ -72,8 +72,8 @@
         </div>
         <hr>
         <div class="summary-row total">
-          <span>Total</span>
-          <span>{{ subtotal() | currency }}</span>
+          <span>Total&nbsp;:</span>
+          <span class="total-price">{{ subtotal() | currency }}</span>
         </div>
         
         <button class="btn-confirm-final" (click)="confirmOrder()">
@@ -94,8 +94,8 @@
       <p>Your order has been recorded and is being prepared for shipment.</p>
       
       <div class="modal-actions">
-        <button class="btn-summary" [routerLink]="['/']">Back to Shop</button>
         <button class="btn-view-summary" [routerLink]="['/cart/orderSummary']"  (click)="togglePopup()">View Order Summary</button>
+        <button class="btn-summary" [routerLink]="['/']">Back to Shop</button>
       </div>
     </div>
   </div>

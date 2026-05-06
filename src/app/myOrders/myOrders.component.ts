@@ -12,7 +12,6 @@ import { CartService } from '../cart/cart.service';
 export class MyOrdersComponent implements OnInit {
   private cartService = inject(CartService);
 
-  // For this demo, we use the current cart data to show a "Recent Order"
   items = this.cartService.items;
   subtotal = this.cartService.subtotal;
   

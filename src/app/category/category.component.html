@@ -1,5 +1,5 @@
 <div class="category-detail-container">
-  @if (products().length > 0) {
+  @if (products().length > 0){
     <header class="category-header">
       <div class="header-left">
         <button class="btn-back" [routerLink]="['/']">← Back to Categories</button>
@@ -24,15 +24,11 @@
             </div>
             
             <div class="product-info">
-              <h4 class="product-name">{{ product.name }}</h4>
+              <h4 class="product-name hover-underline-center">{{ product.name }}</h4>
             </div>
           </div>
         }
       </div>
     </section>
-  } @else {
-    <div class="no-products">
-      <p>No products found for this category.</p>
-    </div>
   }
 </div>

@@ -1,18 +1,18 @@
 :host {
-  --primary: #6cc37c;
-  --dark: #1e293b;
-  --light: #f8fafc;
+  --primary: #4b2406;
+  --dark: #a65d2a;
+  --secondary: #FCF3E2;
+  --light: #f8fafceb;
   --text-muted: #64748b;
   --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   display: block;
-  background-color: var(--light);
   min-height: 100vh;
   padding: 2rem 0;
 }
 
 /* --- Container & Card --- */
 .auth-container {
-  max-width: 550px; /* Slimmer for login, can be 800px for registration */
+  max-width: 550px; 
   margin: 0 auto;
   padding: 0 5%;
 }
@@ -20,42 +20,26 @@
 .auth-card {
   background: white;
   padding: 2.5rem;
-  border-radius: 12px;
-  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+  border-radius: 20px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.342);
   border: 1px solid #f1f5f9;
 }
 
-/* --- Header Style (Matches your List Header) --- */
+/* --- Header Style --- */
 .list-header {
   margin-bottom: 2rem;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--dark);
   padding-bottom: 1rem;
   text-align: center;
 }
 
 .list-header h2 {
   font-size: 2rem;
-  color: var(--dark);
+  color: var(--primary);
   margin: 0;
 }
 
-/* --- Form Sections (For Registration) --- */
-.form-section {
-  margin-top: 2rem;
-  margin-bottom: 1.5rem;
-}
-
-.form-section h3 {
-  font-size: 0.9rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: var(--primary);
-  border-bottom: 1px dashed #e2e8f0;
-  padding-bottom: 0.5rem;
-  margin-bottom: 1.5rem;
-}
-
-/* --- Input Fields --- */
+/* --- Form Sections (For Login) --- */
 .form-group {
   margin-bottom: 1.25rem;
   text-align: left;
@@ -75,47 +59,28 @@ input[type="email"],
 select {
   width: 100%;
   padding: 0.8rem 1rem;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--dark);
   border-radius: 8px;
   font-size: 1rem;
   background-color: #ffffff;
   transition: var(--transition);
-  box-sizing: border-box; /* Critical for padding */
+  box-sizing: border-box; 
 }
 
 input:focus, select:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(108, 195, 124, 0.15);
+  box-shadow: 0 0 0 1px var(--dark);
 }
 
-/* --- Checkboxes --- */
-.checkbox-group {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 0.75rem;
-  cursor: pointer;
-}
 
-.checkbox-group input[type="checkbox"] {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--primary);
-  cursor: pointer;
-}
-
-.checkbox-group label {
-  margin-bottom: 0;
-  font-weight: 500;
-  color: var(--text-muted);
-  cursor: pointer;
-}
 
 /* --- Buttons --- */
 .btn-primary {
-  width: 100%;
-  background: var(--dark);
+  width: 60%;
+  display: block;
+  margin: 0 auto;
+  background: var(--primary);
   color: white;
   border: none;
   padding: 1rem;
@@ -124,13 +89,11 @@ input:focus, select:focus {
   font-size: 1.1rem;
   cursor: pointer;
   transition: var(--transition);
-  margin-top: 1rem;
+  margin-top: 3rem;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: var(--primary);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(108, 195, 124, 0.3);
+  background: var(--dark);
 }
 
 .btn-primary:disabled {
@@ -142,7 +105,7 @@ input:focus, select:focus {
 .auth-footer {
   text-align: center;
   margin-top: 1.5rem;
-  color: var(--text-muted);
+  color: var(--dark);
   font-size: 0.95rem;
 }
 
@@ -156,12 +119,6 @@ input:focus, select:focus {
   text-decoration: underline;
 }
 
-/* --- Grid for Multi-column (Registration Only) --- */
-.form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-}
 
 @media (max-width: 600px) {
   .form-row {

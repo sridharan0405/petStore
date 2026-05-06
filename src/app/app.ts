@@ -1,9 +1,9 @@
-import { Component, inject, computed, signal, OnInit } from '@angular/core';
+import { Component, inject, computed, signal, OnInit , ViewChild, ElementRef } from '@angular/core';
 import { RouterOutlet, RouterLink, RouterLinkActive, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { CartService } from './cart/cart.service';
-import { CategoryService } from './services/category.service'; // Import your service
+import { CategoryService } from './services/category.service'; 
 
 @Component({
   selector: 'app-root',
@@ -14,7 +14,7 @@ import { CategoryService } from './services/category.service'; // Import your se
 })
 export class AppComponent implements OnInit {
   private cartService = inject(CartService);
-  private categoryService = inject(CategoryService); // Inject the service
+  private categoryService = inject(CategoryService); 
   
   // Create a Signal to store categories
   categories = signal<any[]>([]);
@@ -41,4 +41,29 @@ export class AppComponent implements OnInit {
   cartCount = computed(() => 
     this.cartService.items().reduce((acc, item) => acc + item.quantity, 0)
   );
+
+
+@ViewChild('searchField') searchField!: ElementRef;
+  showSearch = false;
+
+  toggleSearch() {
+    this.showSearch = !this.showSearch;
+    
+    if (this.showSearch) {
+      setTimeout(() => {
+        this.searchField.nativeElement.focus();
+      }, 100); 
+    }
+  }
+
+  onSearch(event: any) {
+    const query = event.target.value;
+    if (query) {
+      this.router.navigate(['/search', query]);
+      if (this.searchField) {
+        this.searchField.nativeElement.value = '';
+      }
+      this.showSearch = false; 
+    }
+  }
 }

@@ -1,8 +1,9 @@
 :host {
   /* Theme Variables - Adjust these to match your app colors */
-  --primary: #6cc37c;
-  --primary-hover: #5ab16a;
-  --dark: #1e293b;
+  --primary: #4b2406;
+  --dark: #a65d2a;
+  --secondary: #FCF3E2;
+  --light: #f8fafceb;
   --light-bg: #f8fafc;
   --text-muted: #64748b;
   --error: #ef4444;
@@ -10,7 +11,6 @@
   --transition: all 0.3s ease;
 
   display: block;
-  background-color: var(--light-bg);
   min-height: 100vh;
   padding: 2rem 0;
 }
@@ -28,19 +28,20 @@
 
 .list-header h2 {
   font-size: 2rem;
-  color: var(--dark);
+  color: var(--primary);
   margin-bottom: 0.5rem;
 }
 
 .subtitle {
-  color: var(--text-muted);
+  color: var(--dark);
+  font-weight: 600;
   font-size: 1rem;
 }
 
 /* Grid Layout */
 .profile-grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr; /* Form is wider than sidebar */
+  grid-template-columns: 1.5fr 1fr; 
   gap: 2rem;
   align-items: start;
 }
@@ -52,13 +53,13 @@
   border-radius: 12px;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
   border: 1px solid var(--border);
-  box-sizing: border-box; /* Critical for input length fix */
+  box-sizing: border-box; 
 }
 
 .section-title {
   font-size: 1.1rem;
   font-weight: 700;
-  color: var(--dark);
+  color: var(--primary);
   margin-bottom: 1.5rem;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -89,7 +90,7 @@ input {
   border: 1px solid var(--border);
   border-radius: 8px;
   font-size: 0.95rem;
-  box-sizing: border-box; /* Fix: prevents input going into padding */
+  box-sizing: border-box; 
   transition: var(--transition);
 }
 
@@ -102,7 +103,7 @@ input:focus {
 /* Primary Button */
 .btn-primary {
   width: 100%;
-  background-color: var(--dark);
+  background-color: var(--primary);
   color: white;
   border: none;
   padding: 1rem;
@@ -115,8 +116,7 @@ input:focus {
 }
 
 .btn-primary:hover:not(:disabled) {
-  background-color: var(--primary);
-  transform: translateY(-2px);
+  background-color: var(--dark);
 }
 
 .btn-primary:disabled {
@@ -145,8 +145,8 @@ input:focus {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  background: var(--dark);
-  color: var(--light-bg);
+  background: var(--primary);
+  color: var(--light);
   padding: 0.8rem;
   border-radius: 8px;
   font-weight: 700;
@@ -156,9 +156,8 @@ input:focus {
 }
 
 .btn-nav-action:hover {
-  background-color: var(--primary);
-  color: var(--light-bg);
-  transform: scale(1.05);
+  background-color: var(--dark);
+  color: var(--light);
 }
 
 /* Action List (Logout) */
@@ -172,25 +171,24 @@ input:focus {
   width: 100%;
   display: flex;
   align-items: center;
-  justify-content: center; /* Centers the text like the order button */
+  justify-content: center; 
   gap: 10px;
-  background-color: var(--dark); /* Default dark background */
-  color: white;                  /* White text */
-  border: none;                  /* Removes any default borders */
-  padding: 0.8rem;               /* Matching the Order History button padding */
-  border-radius: 8px;            /* Consistent rounded corners */
-  font-weight: 700;              /* Matching the weight of the nav action */
+  background-color: var(--primary); 
+  color: white;                 
+  border: none;                 
+  padding: 0.8rem;              
+  border-radius: 8px;           
+  font-weight: 700;            
   font-size: 0.95rem;
   cursor: pointer;
   transition: var(--transition);
 }
 
 .action-link:hover {
-  background-color: var(--error); /* Background turns to red on hover */
-  color: white;                   /* Keep text white */
-  transform: none;                /* Removes the previous slide effect */
-  opacity: 1;                     /* Ensures solid color on hover */
-  transform: scale(1.05);
+  background-color: var(--dark);
+  color: white;                  
+  transform: none;               
+  opacity: 1;                   
 }
 
 /* Responsive Design */

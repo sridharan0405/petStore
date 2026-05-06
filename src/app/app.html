@@ -1,4 +1,4 @@
-<header class="main-header">
+<header class="main-header no-print">
   <nav class="navbar">
     <div class="logo-container" [routerLink]="['/']">
       <i class="fa-solid fa-paw animal-icon"></i>
@@ -8,7 +8,7 @@
     <ul class="nav-links">
       @for (cat of categories(); track cat.id) {
         <li>
-          <a [routerLink]="['/category', cat.categoryId]" routerLinkActive="active-link">
+          <a class="hover-underline-center" [routerLink]="['/category', cat.categoryId]" routerLinkActive="active-link">
             {{ cat.name }}
           </a>
         </li>
@@ -16,7 +16,14 @@
     </ul>
 
     <div class="nav-actions">
-      <a class="nav-icon-link" (click)="false" title="Search">
+      <input type="text" 
+         #searchField
+         placeholder="Search pets..." 
+         (keyup.enter)="onSearch($event)" 
+         [class.expanded]="showSearch" 
+         class="search-input">
+  
+      <a class="nav-icon-link" (click)="toggleSearch()" title="Search">
         <i class="fa-solid fa-magnifying-glass"></i>
       </a>
       <a class="nav-icon-link" (click)="handleUserClick()" title="Login">
@@ -32,11 +39,11 @@
   </nav>
 </header>
 
-<main class="content-area">
+<main class="content-area print">
   <router-outlet></router-outlet>
 </main>
 
-<footer class="main-footer">
+<footer class="main-footer no-print">
   <div class="footer-container">
     
     <div class="footer-section brand-info">

@@ -45,10 +45,10 @@ export class ItemsComponent implements OnInit {
   }
 
   addToCart(item: any): void {
-    const prod = this.product();
-    if (prod) {
+    const imageUrl = this.imageBaseUrl + this.product().imageUrl;
+    if (imageUrl) {
       // Use the imageUrl from the product metadata
-      this.cartService.addToCart(item, prod.imageUrl);
+      this.cartService.addToCart(item, imageUrl);
     }
   }
 }

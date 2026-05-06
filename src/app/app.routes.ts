@@ -12,6 +12,7 @@ import { CartComponent } from './cart/cart.component';
 import { OrderConfirmationComponent } from './orderConfirmation/orderConfirmation.component';
 import { OrderSummaryComponent } from './orderSummary/orderSummary.component';
 import { MyOrdersComponent } from './myOrders/myOrders.component';
+import { SearchComponent } from './search/search.component';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -26,6 +27,7 @@ export const routes: Routes = [
   {path: 'cart/orderConfirmation', component: OrderConfirmationComponent},
   {path: 'cart/orderSummary', component: OrderSummaryComponent},
   {path: 'profile/myOrders', component: MyOrdersComponent},
-  {path:'profile',component:ProfileComponent}
+  {path:'profile',component:ProfileComponent},
+  { path: 'search/:query', component: SearchComponent }
 
 ];

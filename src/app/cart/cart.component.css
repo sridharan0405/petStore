@@ -1,59 +1,37 @@
 :host {
-  /* Refined Color Palette */
-  --primary: #6cc37c;
-  --primary-hover: #059669;
-  --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-  --dark: #1e293b;
-  --text-main: #1e293b;
-  --text-muted: #64748b;
-  --card-bg: #ffffff;
+  --primary: #4b2406;
+  --dark: #a65d2a;
+  --secondary: #FCF3E2;
+  --light: #f8fafc;
   --border-color: #e2e8f0;
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
-  --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.05),
-    0 8px 10px -6px rgba(0, 0, 0, 0.05);
-  --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-
-  display: block;
-  background: var(--bg-gradient);
-  min-height: 100vh;
-  color: var(--text-main);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+  --transition: all 0.25s ease;
   font-family: "Inter", system-ui, -apple-system, sans-serif;
-
-  /* IMPORTANT: Do NOT set overflow here, it breaks position:sticky */
 }
 
 .cart-container {
   max-width: 1200px;
   margin: 0 auto;
   padding: 3rem 5%;
-  /* IMPORTANT: No overflow property here either */
-}
-
-/* --- Header Section --- */
-.list-header {
-  margin-bottom: 2.5rem;
-}
-
-.list-header h2 {
-  font-size: 2.25rem;
-  font-weight: 800;
-  color: var(--dark);
-  letter-spacing: -0.025em;
-  margin: 0;
 }
 
 /* --- Layout Grid --- */
 .cart-content {
   display: grid;
   grid-template-columns: 1fr 380px;
-  gap: 2.5rem;
+  gap: 3.5rem; 
   align-items: start;
-  /* No overflow here */
 }
 
-/* --- Cart Items Column Wrapper (if you have one) --- */
-.cart-items {
-  min-width: 0; /* Prevents grid blowout */
+/* --- Table-Like List Container --- */
+.rows-wrapper {
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  overflow: hidden;
 }
 
 /* --- Item Row Cards --- */
@@ -61,35 +39,37 @@
   display: grid;
   grid-template-columns: auto 1fr auto auto;
   align-items: center;
-  background: var(--card-bg);
-  border-radius: 16px;
   padding: 1.5rem;
-  margin-bottom: 1.25rem;
-  border: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
   transition: var(--transition);
 }
 
+.item-row-card:last-child {
+  border-bottom: none;
+}
+
 .item-row-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  background-color: #fdfaf6;
 }
 
 .item-image-wrapper {
-  width: 100px;
+  width: 120px;
   height: 100px;
-  background: #f8fafc;
+  background: var(--dark);
   border-radius: 12px;
-  overflow: hidden;
+  overflow: hidden; 
   display: flex;
   align-items: center;
   justify-content: center;
   margin-right: 1.5rem;
+  flex-shrink: 0; 
 }
 
 .item-image-wrapper img {
-  max-width: 80%;
-  max-height: 80%;
-  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block; 
 }
 
 .item-details .item-name {
@@ -99,15 +79,10 @@
   margin-bottom: 0.5rem;
 }
 
-.item-id-badge {
-  color: var(--text-muted);
-  font-size: 0.875rem;
-  font-weight: 500;
-}
-
 /* --- Quantity Controls --- */
 .quantity-controls {
   display: flex;
+  column-gap: 0.2rem;
   align-items: center;
   background: #f1f5f9;
   padding: 0.5rem;
@@ -125,20 +100,6 @@
   font-weight: bold;
   cursor: pointer;
   box-shadow: var(--shadow-sm);
-  transition: var(--transition);
-}
-
-.btn-qty:hover {
-  background: var(--primary);
-  color: white;
-}
-
-.qty-value {
-  margin: 0 1rem;
-  font-weight: 700;
-  font-size: 1rem;
-  min-width: 1.5rem;
-  text-align: center;
 }
 
 /* --- Price & Actions --- */
@@ -163,35 +124,28 @@
   height: 40px;
   border-radius: 10px;
   cursor: pointer;
-  transition: var(--transition);
 }
 
-.btn-remove:hover {
-  background: #ef4444;
-  color: white;
-}
-
-/* --- Summary Sidebar (STICKY FIX) --- */
+/* --- Summary Sidebar --- */
 .cart-summary {
-  /* The aside element itself must allow sticky to work */
   position: sticky;
   top: 2rem;
   align-self: start;
-  height: fit-content;
 }
 
 .summary-card {
   background: white;
   padding: 2rem;
-  border-radius: 20px;
+  border-radius: 16px;
   border: 1px solid var(--border-color);
   box-shadow: var(--shadow-md);
 }
 
 .summary-card h3 {
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   font-weight: 800;
   margin-bottom: 1.5rem;
+  color: var(--primary);
 }
 
 .summary-row {
@@ -202,17 +156,17 @@
 }
 
 .summary-row span:first-child {
-  color: var(--text-muted);
+  color: var(--primary);
 }
 
 .free-text {
-  color: var(--primary);
+  color: var(--dark);
   font-weight: 700;
 }
 
 hr {
   border: 0;
-  border-top: 1px solid var(--border-color);
+  border-top: 1px solid var(--primary);
   margin: 1.5rem 0;
 }
 
@@ -224,104 +178,94 @@ hr {
 
 .btn-checkout {
   width: 100%;
-  background: var(--dark);
+  background: var(--primary);
   color: white;
   border: none;
-  padding: 1.25rem;
+  padding: 1rem;
   border-radius: 12px;
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: 1rem;
   margin-top: 1.5rem;
   cursor: pointer;
   transition: var(--transition);
 }
 
 .btn-checkout:hover {
-  background: var(--primary);
-  transform: scale(1.05);
-  box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.4);
-}
-
-/* --- Empty State --- */
-.no-data {
-  text-align: center;
-  padding: 5rem 0;
-}
-
-.empty-cart-icon {
-  font-size: 5rem;
-  background: white;
-  width: 120px;
-  height: 120px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  margin: 0 auto 1.5rem;
-  box-shadow: var(--shadow-md);
-  border: 1px solid var(--border-color);
-}
-
-/* --- Top Action Row & Continue Shopping Button --- */
-.top-action-row {
-  display: flex;
-  justify-content: flex-start;
-  margin-bottom: 1.5rem;
+  background: var(--dark);
 }
 
 .btn-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
+  background: var(--primary);
+  border: 1px solid var(--primary);
   padding: 0.6rem 1.2rem;
-  background: var(--dark);
-  letter-spacing: 0.05rem;
-  border: none;
   border-radius: 8px;
-  cursor: pointer;
+  color: var(--light);
   font-weight: 600;
-  font-size: 0.9rem;
-  color: var(--card-bg);
-  text-decoration: none;
+  cursor: pointer;
   transition: var(--transition);
 }
 
 .btn-back:hover {
-  background: var(--primary);
-  color: white;
-  border-color: var(--primary);
-  transform: scale(1.02);
-  box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.4);
+  background: var(--dark);
+  color: var(--light);
+  border-color: var(--dark);
 }
 
-/* --- Empty State "Shop Now" Button --- */
-.no-data .btn-back {
-  background: var(--dark);
-  color: white;
-  border: none;
-  padding: 1rem 2rem;
+
+/* --- Empty State --- */
+.no-data {
+  text-align: center;
+  padding: 3rem 5rem;
+  background: white;
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  max-width: 500px;
+  margin: 2rem auto;  
+  box-shadow: var(--shadow-md);
+}
+
+.empty-cart-icon {
+  font-size: 4rem;
+  margin-bottom: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 100px;
+  background: var(--secondary);
+  border-radius: 50%;
+}
+
+.no-data h3 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+.no-data p {
+  color: var(--primary);
   font-size: 1.1rem;
-  margin-top: 2rem;
-  transform: none;
-  box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.2);
+  margin-bottom: 2rem;
+}
+
+.no-data .btn-back {
+  padding: 0.8rem 2.5rem;
+  font-size: 1rem;
+  transition: var(--transition);
 }
 
 .no-data .btn-back:hover {
-  background: var(--primary);
-  transform: translateY(-3px);
-  box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.4);
+  box-shadow: 0 4px 12px rgba(75, 36, 6, 0.2);
 }
 
-/* --- Responsive Layout --- */
+/* --- Responsive Adjustments --- */
 @media (max-width: 1024px) {
   .cart-content {
     grid-template-columns: 1fr;
+    gap: 2rem;
   }
-
-  .cart-summary {
-    position: static; /* Disable sticky on mobile */
-  }
-
+  
   .item-row-card {
     grid-template-columns: auto 1fr;
     grid-template-rows: auto auto;

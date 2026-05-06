@@ -1,12 +1,11 @@
+
 :host {
-  --primary: #6cc37c;
-  --dark: #1e293b;
-  --light: #f8fafc;
-  --text-muted: #64748b;
-  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  display: block;
-  background-color: var(--light);
-  min-height: 100vh;
+  --primary: #4b2406;
+  --dark: #a65d2a;
+  --secondary: #FCF3E2;
+  --light: #f8fafceb;
+  --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: 'Inter', sans-serif;
 }
 
 .items-list-container {
@@ -22,8 +21,8 @@
 }
 
 .btn-back {
-  background: var(--dark);
-  border: none;
+  background: var(--primary);
+  border: 1px solid var(--primary);
   padding: 0.6rem 1.2rem;
   border-radius: 8px;
   color: var(--light);
@@ -33,175 +32,140 @@
 }
 
 .btn-back:hover {
-  background: var(--primary);
-  color: white;
-  border-color: var(--primary);
-  transform: scale(1.02);
-  box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.4);
+  background: var(--dark);
+  color: var(--light);
+  border-color: var(--dark);
 }
 
 .list-header {
   margin-bottom: 2rem;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--primary);
   padding-bottom: 1rem;
 }
 
 .list-header h2 {
   font-size: 2.2rem;
-  color: var(--dark);
+  color: var(--primary);
   margin: 0;
 }
 
+/* --- THE GRID: FIXED OVERLAP SPACE --- */
 .rows-wrapper {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem; 
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 80px 40px; 
+  margin-top: 80px; 
 }
 
-/* --- Full Width Row Card --- */
 .item-row-card {
+  background: var(--primary);
+  border-radius: 25px;
+  padding: 0 20px 25px;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  background: white;
-  border-radius: 12px;
-  padding: 1.25rem;
-  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
-  transition: var(--transition);
-  width: 100%;
+  border: 1px solid var(--primary);
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
 }
 
 .item-row-card:hover {
-  box-shadow: 0 15px 25px -5px rgba(0,0,0,0.1);
-  transform: translateY(-4px);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(17, 11, 8, 0.651);
 }
 
-/* --- 1. Image & Overlay --- */
+/* --- 1. THE ROUND OVERLAP IMAGE (Updated) --- */
 .item-image-wrapper {
-  position: relative;
-  width: 140px;
-  height: 140px;
-  flex-shrink: 0; 
-  border-radius: 8px;
-  overflow: hidden;
-  background: #fff;
-  border: 1px solid #f1f5f9;
-}
-
-/* Specific styling to handle the smaller GIF files from your JSON */
-.item-image-wrapper img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain; /* Prevents stretching of the smaller gifs */
-  padding: 10px;
-}
-
-.image-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(255, 255, 255, 0.2); 
+  width: 130px;
+  height: 130px;
+  background: white; 
+  border-radius: 50%;
+  margin-top: -50px;
+  padding: 8px;
+  box-shadow: 0 8px 20px rgba(17, 11, 8, 0.79);
+  border: 4px solid var(--secondary);
+  overflow: hidden; 
+  
   display: flex;
   align-items: center;
   justify-content: center;
-  opacity: 0;
-  backdrop-filter: blur(4px);
-  transition: var(--transition);
-}
-
-.item-image-wrapper:hover .image-overlay {
-  opacity: 1;
-}
-
-.btn-view-details {
-  background: var(--dark);
-  color: white;
-  border: none;
-  padding: 0.6rem 1rem;
-  border-radius: 6px;
-  font-weight: 600;
-  font-size: 0.85rem;
   cursor: pointer;
-  transform: translateY(10px);
-  transition: var(--transition);
+  text-decoration: none;
+  position: relative;
 }
 
-.item-image-wrapper:hover .btn-view-details {
-  transform: translateY(0);
+.item-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  transform: scale(1.13);
 }
 
-.btn-view-details:hover {
-  background: var(--primary);
+/* Hover effect:blur on the image */
+.item-image-wrapper:hover img {
+  opacity: 0.7;
+  filter: blur(1px);
 }
 
-/* --- 2. Details (Name & SKU) --- */
+/* --- 2. TEXT & DETAILS --- */
 .item-details {
-  flex-grow: 1; 
-  padding: 0 2rem;
+  text-align: center;
+  margin-top: 10px;
+  height: 70px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .item-id-badge {
-  display: inline-block;
-  background: #e2e8f0;
-  color: #475569;
-  font-size: 0.8rem;
+  color: var(--secondary);
   font-weight: 700;
-  padding: 0.3rem 0.6rem;
-  border-radius: 4px;
-  margin-bottom: 0.8rem;
-  letter-spacing: 0.5px;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  margin-bottom: 2px;
 }
 
 .item-name {
-  font-size: 1.4rem;
-  color: var(--dark);
+  font-size: 1.1rem;
+  color: var(--light);
+  font-weight: 700;
   margin: 0;
-  font-weight: 600;
+  line-height: 1.5;
 }
 
-/* --- 3. Actions (Price & Add to Cart) --- */
+/* --- 3. ACTIONS --- */
 .item-actions {
+  width: 100%;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 2.5rem; 
-  padding-left: 2rem;
-  border-left: 1px solid #e2e8f0; 
+  gap: 12px;
+  margin-top: 10px;
 }
 
 .item-price {
-  font-size: 1.6rem;
+  font-size: 1.3rem;
   font-weight: 800;
-  color: var(--dark);
-  min-width: 90px;
-  text-align: right;
+  color: var(--light);
 }
 
 .btn-add-cart {
-  background: var(--dark);
-  color: white;
+  background: var(--secondary);
+  color: var(--primary);
   border: none;
-  padding: 0.8rem 1.5rem;
-  border-radius: 8px;
-  font-weight: 600;
-  font-size: 1rem;
+  width: 100%;
+  padding: 11px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.85rem;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  transition: var(--transition);
-  white-space: nowrap; 
+  transition: 0.3s;
 }
 
 .btn-add-cart:hover {
-  background: var(--primary);
-  transform: scale(1.04);
-}
-
-.no-data {
-  text-align: center;
-  padding: 4rem 0;
-  color: var(--text-muted);
+  background: var(--dark);
+  color: var(--light);
 }
 
 /* --- Responsive Adjustments --- */

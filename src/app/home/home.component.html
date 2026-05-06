@@ -12,7 +12,6 @@
     @for (cat of this.categories(); track $index) {
       <div class="category-card" [routerLink]="['/category', cat.categoryId]" key=cat.categoryId>
         <div class="image-side">
-          <!-- Dynamically construct the full image path -->
           <img 
             [src]="cat.imageUrl ? imageBaseUrl + cat.imageUrl : 'https://via.placeholder.com/300'" 
             [alt]="cat.name">

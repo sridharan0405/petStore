@@ -1,13 +1,14 @@
 :host {
-  --primary: #6cc37c;
-  --dark: #1e293b;
-  --light: #f8fafc;
+  --primary: #4b2406;
+  --dark: #a65d2a;
+  --secondary: #FCF3E2;
+  --light: #f8fafceb;
   --text-muted: #64748b;
   --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   display: block;
-  background-color: var(--light);
   min-height: 100vh;
   padding: 3rem 0;
+  /* Parent component manages the background image/color */
 }
 
 .auth-container {
@@ -19,24 +20,25 @@
 .auth-card {
   background: white;
   padding: 2.5rem;
-  border-radius: 12px;
-  box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+  border-radius: 20px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.393);
   border: 1px solid #e2e8f0;
 }
 
 .list-header {
   margin-bottom: 2rem;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--dark);
   padding-bottom: 1rem;
 }
 
 .list-header h2 {
   font-size: 2rem;
-  color: var(--dark);
+  color: var(--primary);
   margin: 0;
   text-align: center;
 }
 
+/* --- Form Layout --- */
 .form-section {
   margin-bottom: 2.5rem;
 }
@@ -56,6 +58,15 @@
   margin-bottom: 1.2rem;
 }
 
+/* This creates the side-by-side layout for city/state, password/confirm, etc. */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: flex-end; /* Ensures inputs line up if one label is longer */
+  margin-bottom: 1.2rem;
+}
+
 .form-group label {
   display: block;
   font-weight: 600;
@@ -64,6 +75,7 @@
   font-size: 0.9rem;
 }
 
+/* --- Input Styling --- */
 input, select {
   width: 100%;
   padding: 0.75rem 1rem;
@@ -71,41 +83,21 @@ input, select {
   border-radius: 8px;
   font-size: 0.95rem;
   transition: var(--transition);
+  box-sizing: border-box; 
 }
 
 input:focus, select:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(108, 195, 124, 0.1);
+  box-shadow: 0 0 0 1px var(--dark);
 }
 
-.form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
-}
-
-.checkbox-container {
-  display: flex;
-  gap: 2rem;
-  margin-top: 1rem;
-}
-
-.checkbox-group {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.checkbox-group input {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--primary);
-}
-
+/* --- Button Styling --- */
 .btn-primary {
-  width: 100%;
-  background: var(--dark);
+  display: block;
+  margin: 3rem auto 0 auto;
+  width: 60%;
+  background: var(--primary);
   color: white;
   border: none;
   padding: 1rem;
@@ -114,12 +106,12 @@ input:focus, select:focus {
   font-size: 1.1rem;
   cursor: pointer;
   transition: var(--transition);
-  margin-top: 1rem;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: var(--primary);
-  transform: translateY(-2px);
+  background: var(--dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(75, 36, 6, 0.2);
 }
 
 .btn-primary:disabled {
@@ -127,21 +119,36 @@ input:focus, select:focus {
   cursor: not-allowed;
 }
 
+/* --- Footer Styling --- */
 .auth-footer {
   text-align: center;
   margin-top: 1.5rem;
-  color: var(--text-muted);
+  color: var(--dark);
 }
 
 .auth-footer a {
   color: var(--primary);
   font-weight: 600;
+  text-decoration: none;
   cursor: pointer;
 }
 
+.auth-footer a:hover {
+  text-decoration: underline;
+}
+
+/* --- Responsive Adjustments --- */
 @media (max-width: 600px) {
   .form-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr; 
     gap: 0;
+  }
+  
+  .btn-primary {
+    width: 100%;
+  }
+
+  .auth-card {
+    padding: 1.5rem;
   }
 }

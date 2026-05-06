@@ -1,7 +1,7 @@
 import { Injectable, signal, computed, effect } from '@angular/core';
 
 export interface CartItem {
-  id: string;
+  variantId: string;
   name: string;
   price: number;
   imageUrl: string;
@@ -10,7 +10,6 @@ export interface CartItem {
 
 @Injectable({ providedIn: 'root' })
 export class CartService {
-  // Initialize from localStorage to prevent data loss on refresh
   private cartItems = signal<CartItem[]>(JSON.parse(localStorage.getItem('cart') || '[]'));
   
   items = this.cartItems.asReadonly();
@@ -28,9 +27,9 @@ export class CartService {
 
   addToCart(product: any, imageUrl: string) {
     this.cartItems.update(prev => {
-      const existing = prev.find(i => i.id === product.id);
+      const existing = prev.find(i => i.variantId === product.variantId);
       if (existing) {
-        return prev.map(i => i.id === product.id 
+        return prev.map(i => i.variantId === product.variantId
           ? { ...i, quantity: i.quantity + 1 } : i
         );
       }
@@ -41,7 +40,7 @@ export class CartService {
 updateQuantity(item: CartItem, delta: number) {
   this.cartItems.update(prev => {
     // Find the item to check its potential new quantity
-    const targetItem = prev.find(i => i.id === item.id);
+    const targetItem = prev.find(i => i.variantId === item.variantId);
     if (!targetItem) return prev;
 
     const newQty = targetItem.quantity + delta;
@@ -49,18 +48,18 @@ updateQuantity(item: CartItem, delta: number) {
     // If new quantity is less than 1, remove the item
     if (newQty < 1) {
       this.removeFromCart(item);
-      return prev.filter(i => i.id !== item.id);
+      return prev.filter(i => i.variantId !== item.variantId);
     }
 
     // Otherwise, update the quantity normally
     return prev.map(i => 
-      i.id === item.id ? { ...i, quantity: newQty } : i
+      i.variantId === item.variantId ? { ...i, quantity: newQty } : i
     );
   });
 }
 
 removeFromCart(item: CartItem) {
-  this.cartItems.update(prev => prev.filter(i => i.id !== item.id));
+  this.cartItems.update(prev => prev.filter(i => i.variantId !== item.variantId));
 }
 
   clearCart() {

@@ -1,32 +1,32 @@
+
+
 :host {
-  --primary: #6cc37c;
-  --dark: #1e293b;
-  --light: #f8fafc;
+  --primary: #4b2406;
+  --dark: #a65d2a;
+  --secondary: #FCF3E2;
+  --light: #f8fafceb;
   --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   font-family: 'Inter', sans-serif;
-  display: block;
-  background-color: var(--light);
 }
 
 /* Layout */
 .category-detail-container {
   max-width: 1200px;
-  margin: 0 auto;
   padding: 2rem 5%;
 }
 
 /* --- New Grid Header Styling (Centers Title, Button on Left) --- */
 .category-header {
   display: grid;
-  grid-template-columns: 1fr auto 1fr; /* 3 columns: flexible left, auto center, flexible right */
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
   margin-bottom: 2.5rem;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--primary);
   padding-bottom: 1rem;
 }
 
 .header-left {
-  justify-self: start; /* Pushes the back button to the exact left edge */
+  justify-self: start;
 }
 
 .header-center {
@@ -38,24 +38,25 @@
 
 .category-header h1 {
   font-size: 2.2rem;
-  color: var(--dark);
+  font-weight: 790;
+  color: var(--primary);
   margin: 0;
 }
 
 /* Styling the 'Products Found' as a neat pill badge */
 .results-badge {
-  background-color: #e2e8f0;
-  color: #64748b;
+  background-color: var(--dark);
+  color: var(--secondary);
   font-size: 0.9rem;
   font-weight: 600;
   padding: 0.4rem 0.8rem;
   border-radius: 20px;
-  transform: translateY(2px); /* Visually aligns the pill with the text baseline */
+  transform: translateY(2px); 
 }
 
 .btn-back {
-  background: var(--dark);
-  border: 1px solid #e2e8f0;
+  background: var(--primary);
+  border: 1px solid var(--primary);
   padding: 0.6rem 1.2rem;
   border-radius: 8px;
   color: var(--light);
@@ -65,11 +66,9 @@
 }
 
 .btn-back:hover {
-  background: var(--primary);
-  color: white;
-  border-color: var(--primary);
-  transform: scale(1.02);
-  box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.4);
+  background: var(--dark);
+  color: var(--light);
+  border-color: var(--dark);
 }
 
 /* --- Product Grid & Cards --- */
@@ -80,18 +79,22 @@
 }
 
 .product-card {
-  background: white;
-  border-radius: 12px;
+  background: var(--primary);
+  border-radius: 20px;
+  border: none;
   overflow: hidden;
   transition: var(--transition);
-  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
   cursor: pointer;
 }
 
 .product-card:hover {
-  transform: translateY(-6px);
-  /* Your custom green glowing shadow! */
-  box-shadow: 0 15px 25px -5px rgba(83, 192, 103, 0.735); 
+  background: var(--dark);
+  box-shadow: 0 8px 20px rgba(17, 11, 8, 0.651);
+  transform: translateY(-2px); 
+}
+
+.product-card:hover .product-name{
+  color: var(--light);
 }
 
 /* Image Container */
@@ -122,16 +125,35 @@
 
 .product-name {
   margin: 0 0 0.5rem 0;
-  color: var(--dark);
+  color: var(--light);
   font-size: 1.05rem;
   font-weight: 600;
   transition: var(--transition);
 }
 
-/* Your custom text hover effect! */
-.product-name:hover {
-  color: var(--primary);
+.hover-underline-center {
+  position: relative; 
+  display: inline-block;
+  text-decoration: none;
+  cursor: pointer;
 }
+
+.hover-underline-center::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -5px; 
+  left: 50%;    
+  background-color: var(--secondary);
+  transition: all 0.3s ease-in-out;
+}
+
+.product-card:hover .hover-underline-center:after {
+  width: 100%; 
+  left: 0;     
+}
+
 
 /* Responsive adjustments for mobile */
 @media (max-width: 600px) {

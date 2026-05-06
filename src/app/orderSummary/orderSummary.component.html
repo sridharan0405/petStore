@@ -1,10 +1,10 @@
 <div class="summary-viewport">
-  <div class="invoice-container">
+  <div class="invoice-container print">
     
-    <div class="invoice-branding">
+    <div class="invoice-branding print">
       <div class="logo">
         <i class="fa-solid fa-paw"></i>
-        <span>JPetstore.</span>
+        <span>JPetstore</span>
       </div>
       <div class="receipt-label">Official Receipt</div>
     </div>
@@ -14,8 +14,8 @@
     <div class="essentials-grid">
       <div class="essentials-block">
         <span class="meta-label">Billed To</span>
-        <span class="meta-value">Alex Harrison</span>
-        <span class="meta-sub">alex.h@example.com</span>
+        <span class="meta-value">{{userName}}</span>
+        <span class="meta-sub">{{userEmail}}</span>
       </div>
       <div class="essentials-block">
         <span class="meta-label">Date Issued</span>
@@ -39,7 +39,7 @@
           </tr>
         </thead>
         <tbody>
-          @for (item of items(); track item.id) {
+          @for (item of items(); track item.variantId) {
             <tr>
               <td>
                 <div class="item-cell">
@@ -47,7 +47,7 @@
                   <span class="item-name">{{ item.name }}</span>
                 </div>
               </td>
-              <td class="text-right mono">{{ item.id }}</td>
+              <td class="text-right mono">{{ item.variantId }}</td>
               <td class="text-right">{{ item.price | currency }}</td>
               <td class="text-right">0{{ item.quantity }}</td>
               <td class="text-right weight-700">{{ (item.price * item.quantity) | currency }}</td>
@@ -79,7 +79,7 @@
     </div>
 
     <div class="invoice-actions no-print">
-      <button class="btn-dark" [routerLink]="['/']">Continue Shopping</button>
+      <button class="btn-dark" (click)="clear()" [routerLink]="['/']">Continue Shopping</button>
       <button class="btn-light" (click)="printPage()">
         <i class="fa-solid fa-arrow-down-to-line"></i> Download Receipt
       </button>
