@@ -10,27 +10,38 @@
   @if (cartItems().length > 0) {
     <div class="cart-content">
       <div class="rows-wrapper">
-        @for (item of cartItems(); track item.variantId) {
+        @for (item of cartItems(); track item.cartItemId) {
           <div class="item-row-card">
             <div class="item-image-wrapper">
-              <img [src]="item.imageUrl" [alt]="item.name">
+              <img [src]="item.productVariant.imageUrl ? imageBaseUrl + item.productVariant.imageUrl : 'assets/images/placeholder.png'" 
+                   [alt]="item.productVariant.name">
             </div>
 
             <div class="item-details">
-              <h3 class="item-name">{{ item.name }}</h3>
-              <span class="item-id-badge">Unit Price: {{ item.price | currency }}</span>
+              <h3 class="item-name">{{ item.productVariant.name }}</h3>
+              <div class="price-info">
+                <span class="unit-price">Unit Price: {{ item.productVariant.price | currency }}</span>
+              </div>
             </div>
 
             <div class="quantity-controls">
-              <button class="btn-qty" (click)="updateQuantity(item, -1)">-</button>
+              <button class="btn-qty" (click)="updateQuantity(item, -1)">
+                <i class="fa-solid fa-minus"></i>
+              </button>
+              
               <span class="qty-value">{{ item.quantity }}</span>
-              <button class="btn-qty" (click)="updateQuantity(item, 1)">+</button>
+              
+              <button class="btn-qty" 
+                      (click)="updateQuantity(item, 1)"
+                      [disabled]="item.quantity >= item.productVariant.stockQuantity">
+                <i class="fa-solid fa-plus"></i>
+              </button>
             </div>
 
             <div class="item-actions">
-              <div class="item-price">{{ (item.price * item.quantity) | currency }}</div>
-              <button class="btn-remove" (click)="removeFromCart(item)">
-                <i class="fa-solid fa-trash"></i>
+              <div class="item-price">{{ (item.productVariant.price * item.quantity) | currency }}</div>
+              <button class="btn-remove" (click)="removeFromCart(item)" title="Remove Item">
+                <i class="fa-solid fa-trash-can"></i>
               </button>
             </div>
           </div>
@@ -63,8 +74,8 @@
     <div class="no-data">
       <div class="empty-cart-icon">🛒</div>
       <h3>Your cart is empty</h3>
-      <p>Looks like you haven't added anything yet.</p>
-      <button class="btn-back" [routerLink]="['/']">Shop Now</button>
+      <p>Looks like you haven't added any pets or supplies yet.</p>
+      <button class="btn-back" [routerLink]="['/']">Go Shopping</button>
     </div>
   }
 </div>

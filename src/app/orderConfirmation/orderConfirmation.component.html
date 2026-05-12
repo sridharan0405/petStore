@@ -7,54 +7,60 @@
   <div class="checkout-grid">
     <div class="left-column">
 
+      <!-- Items Section (Existing) -->
       <section class="review-section">
         <div class="section-title">
           <i class="fa-solid fa-box-open"></i>
           <h3>Items to be Ordered</h3>
         </div>
         <div class="items-list">
-          @for (item of items(); track item.variantId) {
+          @for (item of cartItems(); track item.variantId) {
             <div class="item-row">
-              <img [src]="item.imageUrl" [alt]="item.name" class="mini-thumb">
+              <img [src]="imageBaseUrl + item.productVariant.imageUrl" [alt]="item.productVariant.name" class="mini-thumb">
               <div class="item-info">
-                <span class="item-name">{{ item.name }}</span>
+                <span class="item-name">{{ item.productVariant.name }}</span>
                 <span class="item-qty">Qty: {{ item.quantity }}</span>
               </div>
-              <span class="item-price">{{ (item.price * item.quantity) | currency }}</span>
+              <span class="item-price">{{ (item.productVariant.price * item.quantity) | currency }}</span>
             </div>
           }
         </div>
       </section>
 
-      <section class="review-section">
-      <div class="section-title">
-        <i class="fa-solid fa-credit-card"></i>
-        <h3>Billing Address</h3>
-      </div>
-      <div class="address-card">
-        <p class="user-name">{{ billingAddress.firstName }} {{ billingAddress.lastName }}</p>
-        <p>{{ billingAddress.address1 }}{{ billingAddress.address2 ? ', ' + billingAddress.address2 : '' }}</p>
-        <p>{{ billingAddress.city }}, {{ billingAddress.state }} {{ billingAddress.zip }}</p>
-        <p>{{ billingAddress.country }}</p>
-        <button class="btn-edit" routerLink="/cart/order-address">Edit</button>
-      </div>
-    </section>
+      @if (orderData(); as data) {
+        <!-- REPLACE Billing with Payment Details -->
+        <section class="review-section">
+          <div class="section-title">
+            <i class="fa-solid fa-credit-card"></i>
+            <h3>Payment Method</h3>
+          </div>
+          <div class="address-card">
+            <p><strong>Card Type:</strong> {{ data.cardType }}</p>
+            <p><strong>Card Number:</strong> **** **** **** {{ data.cardNumber.slice(-4) }}</p>
+            <p><strong>Expiry:</strong> {{ data.expiryDate }}</p>
+            <button class="btn-edit" routerLink="/cart/order-address">Edit Payment</button>
+          </div>
+        </section>
 
-    <section class="review-section">
-      <div class="section-title">
-        <i class="fa-solid fa-truck"></i>
-        <h3>Shipping Address</h3>
-      </div>
-      <div class="address-card">
-        <p class="user-name">{{ shippingAddress.firstName }} {{ shippingAddress.lastName }}</p>
-        <p>{{ shippingAddress.address1 }}{{ shippingAddress.address2 ? ', ' + shippingAddress.address2 : '' }}</p>
-        <p>{{ shippingAddress.city }}, {{ shippingAddress.state }} {{ shippingAddress.zip }}</p>
-        <p>{{ shippingAddress.country }}</p>
-        <button class="btn-edit" routerLink="/cart/order-address/shipping-address">Edit</button>
-      </div>
-    </section>
+        <!-- Shipping Address from Local Storage -->
+        <section class="review-section">
+          <div class="section-title">
+            <i class="fa-solid fa-truck"></i>
+            <h3>Shipping Details</h3>
+          </div>
+          <div class="address-card">
+            <p class="user-name">{{ data.fullName }}</p>
+            <p>{{ data.address }}</p>
+            <p>{{ data.city }}, {{ data.state }} {{ data.pincode }}</p>
+            <p>{{ data.country }}</p>
+            <p><strong>Phone:</strong> {{ data.mobileNumber }}</p>
+            <button class="btn-edit" routerLink="/cart/order-address">Edit Shipping</button>
+          </div>
+        </section>
+      }
     </div>
 
+    <!-- Right Column (Summary) remains the same -->
     <aside class="right-column">
       <div class="summary-card">
         <h3>Order Summary</h3>
@@ -76,7 +82,7 @@
           <span class="total-price">{{ subtotal() | currency }}</span>
         </div>
         
-        <button class="btn-confirm-final" (click)="confirmOrder()">
+        <button class="btn-confirm-final" (click)="confirmOrder()" [disabled]="!orderData()">
           Confirm Order
         </button>
       </div>

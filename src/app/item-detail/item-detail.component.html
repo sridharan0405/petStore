@@ -22,18 +22,26 @@
         
         <div class="price-block">
           <span class="price-label">Price:</span>
-          <span class="price-amount">{{ item().price | currency:'INR' }}</span>
+          <span class="price-amount">{{ item().price | currency}}</span>
         </div>
 
         <div class="purchase-actions">
           <div class="quantity-selector">
-            <button (click)="decreaseQuantity()">-</button>
-            <input type="text" [value]="quantity()" readonly>
-            <button (click)="increaseQuantity()">+</button>
+            <button (click)="decreaseQuantity()" [disabled]="item().stockQuantity <= 0">-</button>
+            <input type="text" [value]="item().stockQuantity > 0 ? quantity() : 0" readonly>
+            <button (click)="increaseQuantity()" [disabled]="item().stockQuantity <= 0">+</button>
           </div>
           
-          <button class="btn-add-to-cart" (click)="addToCart()">
-            <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+          <button 
+            class="btn-add-to-cart" 
+            (click)="addToCart()" 
+            [disabled]="item().stockQuantity <= 0">
+            
+            @if (item().stockQuantity > 0) {
+              <span><i class="fa-solid fa-cart-shopping"></i> Add to Cart</span>
+            } @else {
+              <span><i class="fa-solid fa-ban"></i> Out of Stock</span>
+            }
           </button>
         </div>
         

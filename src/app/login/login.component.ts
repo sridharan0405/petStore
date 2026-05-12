@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { RouterModule, Router } from '@angular/router';
+import { CartService } from '../services/cart.service';
+import { UserService } from '../services/user.service';
 import { HttpClient} from '@angular/common/http'; 
  
 @Component({
@@ -17,7 +19,9 @@ export class LoginComponent implements OnInit {
   constructor(
     private fb: FormBuilder,
     private router: Router,
-    private http: HttpClient 
+    private http: HttpClient,
+    private userService: UserService,
+    private cartService: CartService 
   ) {}
  
   ngOnInit(): void {
@@ -45,8 +49,16 @@ export class LoginComponent implements OnInit {
           localStorage.setItem('isLoggedIn', 'true');
           localStorage.setItem('token', response.token);
           localStorage.setItem('username', username);
- 
-          this.router.navigate(['/profile']);
+          this.userService.loadUserDetails().subscribe({
+          next: (userData) => {
+            console.log('User details loaded and Signal set:', userData);
+            this.cartService.refreshCart();
+            this.router.navigate(['/']);
+          },
+          error: (err) => {
+            console.error('Failed to load user details after login', err);
+          }
+          });
         },
         error: (err: any) => {
           console.error('Login failed:', err);

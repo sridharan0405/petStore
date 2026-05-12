@@ -3,6 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { CategoryService } from '../services/category.service'; 
+import { CartService } from '../services/cart.service';
 import { signal } from '@angular/core';
 
 @Component({
@@ -16,16 +17,22 @@ export class HomeComponent implements OnInit {
   categories = signal<any[]>([]);
   readonly imageBaseUrl = 'http://localhost:8090/images/';
 
-  constructor(private categoryService: CategoryService) {}
+  constructor(private categoryService: CategoryService, private cartService:CartService) {}
 
   ngOnInit(): void {
+    console.log(this.categories());
     this.categoryService.getCategories().subscribe({
       next: (data) => {
         this.categories.set(data);
+        console.log(this.categories());
+        this.cartService.refreshCart();
+
       },
       error: (err) => {
         console.error('Failed to load categories', err);
       }
     });
   }
+
+  
 }

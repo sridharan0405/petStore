@@ -183,6 +183,21 @@
   box-shadow: 0 6px 20px rgba(30, 41, 59, 0.2);
 }
 
+
+/* Button disabled state */
+.btn-add-to-cart:disabled {
+  background-color: #ccc !important;
+  color: #666 !important;
+  cursor: not-allowed;
+  border: none;
+}
+
+/* Optional: Make the quantity selector look inactive */
+.quantity-selector button:disabled {
+  color: #ccc;
+  cursor: not-allowed;
+}
+
 /* Generic Description */
 .description-block h3 {
   font-size: 1.2rem;

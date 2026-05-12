@@ -2,10 +2,11 @@ import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { AddressService } from '../services/address.service';
+import { UserService } from '../services/user.service';
+import { CartService } from '../services/cart.service';
 
 interface UserProfile {
+  userId: string;
   userName: string;
   email: string;
   phNo: string;
@@ -14,13 +15,6 @@ interface UserProfile {
   state: string;
   pincode: string;
   country: string;
-}
-
-interface Order {
-  id: string;
-  date: string;
-  total: number;
-  status: string;
 }
 
 @Component({
@@ -32,31 +26,33 @@ interface Order {
 })
 export class ProfileComponent implements OnInit {
   profileForm!: FormGroup;
-  orders: Order[] = [];
-  
-  userSignal = signal<UserProfile | null>(null);
-
-  private profileApi = 'http://localhost:8090/api/user/me';
-  private updateUrl = 'http://localhost:8090/api/user/update';
+  orders: any[] = []; 
 
   constructor(
     private fb: FormBuilder, 
     private router: Router,
-    private http: HttpClient,
-    private addressService: AddressService 
+    private userService: UserService,
+    private cartService: CartService 
   ) {}
 
   ngOnInit(): void {
-    const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
-    
-    if (!isLoggedIn) {
+    if (localStorage.getItem('isLoggedIn') !== 'true') {
       this.router.navigate(['/login']);
       return;
     }
-
     this.initForm();
-    this.fetchUserProfile();
     this.loadOrders();
+
+    // Fill form from existing signal if available, otherwise fetch
+    const currentData = this.userService.userSignal();
+    if (currentData) {
+      this.patchForm(currentData);
+    } else {
+      this.userService.loadUserDetails().subscribe({
+        next: (data: UserProfile) => this.patchForm(data)
+      });
+    }
+    this.cartService.refreshCart();
   }
 
   initForm(): void {
@@ -72,67 +68,9 @@ export class ProfileComponent implements OnInit {
     });
   }
 
-  fetchUserProfile(): void {
-    const token = localStorage.getItem('token');
-    
-    if (!token) {
-      this.onLogout();
-      return;
-    }
-
-    const headers = new HttpHeaders({
-      'Authorization': `Bearer ${token}`
-    });
-
-    this.http.get<UserProfile>(this.profileApi, { headers }).subscribe({
-      next: (userData) => {
-        this.userSignal.set(userData);
-        const data = this.userSignal();
-        if (data) {
-          this.profileForm.patchValue({
-            userName: data.userName,
-            email: data.email,
-            phone: data.phNo,
-            address: data.address,
-            city: data.city,
-            state: data.state,
-            zip: data.pincode,
-            country: data.country
-          });
-        }
-      },
-      error: (err) => {
-        console.error('Error fetching profile:', err);
-        if (err.status === 403 || err.status === 401) {
-          this.onLogout();
-        }
-      }
-    });
-  }
-
-  loadOrders(): void {
-    this.orders = [
-      { id: 'ORD-1001', date: '2024-04-10', total: 45.99, status: 'Delivered' },
-      { id: 'ORD-1042', date: '2024-04-15', total: 120.50, status: 'Shipped' },
-      { id: 'ORD-1098', date: '2024-04-18', total: 15.00, status: 'Processing' }
-    ];
-  }
-
   onUpdateProfile(): void {
     if (this.profileForm.valid) {
-      const token = localStorage.getItem('token');
-      
-      if (!token) {
-        this.onLogout();
-        return;
-      }
-
-      const headers = new HttpHeaders({
-        'Authorization': `Bearer ${token}`
-      });
-
       const formData = this.profileForm.value;
-
       const payload = {
         userName: formData.userName,
         password: "", 
@@ -145,32 +83,53 @@ export class ProfileComponent implements OnInit {
         country: formData.country
       };
 
-      this.http.put(this.updateUrl, payload, { headers, responseType: 'text' }).subscribe({
-        next: (response) => {
-          console.log('Update Success:', response);
-          alert('Account Information successfully updated!');
-          this.fetchUserProfile(); 
+      this.userService.updateUserProfile(payload).subscribe({
+        next: (updatedUser: UserProfile) => {
+          this.patchForm(updatedUser);
+          alert('Profile updated successfully!');
         },
-        error: (err) => {
+        error: (err: any) => {
           console.error('Update failed:', err);
-          if (err.status === 403 || err.status === 401) {
-            alert('Unauthorized: Session might have expired.');
-            this.onLogout();
-          } else {
-            alert('Failed to update profile. Please check console for details.');
-          }
+          alert('Failed to update profile.');
         }
       });
-
     } else {
       this.profileForm.markAllAsTouched();
     }
   }
 
-  onLogout(): void {
-    localStorage.removeItem('isLoggedIn');
-    localStorage.removeItem('token');
-    localStorage.removeItem('username');
-    this.router.navigate(['/login']);
+  private patchForm(data: UserProfile): void {
+    this.profileForm.patchValue({
+      userName: data.userName,
+      email: data.email,
+      phone: data.phNo,
+      address: data.address,
+      city: data.city,
+      state: data.state,
+      zip: data.pincode,
+      country: data.country
+    });
   }
+
+  // loadOrders() logic remains here as it's specific to the Profile view
+  loadOrders(): void {
+    this.orders = [
+      { id: 'ORD-1001', date: '2024-04-10', total: 45.99, status: 'Delivered' }
+    ];
+  }
+
+
+  onLogout(): void {
+  // 1. Clear the Signal in the service to reset the UI globally
+  this.userService.clearUser();
+
+  // 2. Reset the Cart Signal
+  this.cartService.cartItems.set([]);
+
+  // 3. Clear all browser storage
+  localStorage.clear();
+
+  // 4. Redirect to login
+  this.router.navigate(['/login']);
+}
 }

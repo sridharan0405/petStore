@@ -4,68 +4,74 @@
     <header class="dashboard-header">
       <div class="header-text">
         <h1>Purchase History</h1>
-        <p>Manage your orders and download invoices</p>
-      </div>
-      <div class="header-actions">
-        <button class="btn-filter"><i class="fa-solid fa-filter"></i> Filter</button>
+        <p>Manage your orders and track your deliveries</p>
       </div>
     </header>
 
     <div class="orders-stack">
-      @if (items().length > 0) {
-        <div class="order-entry">
-          <div class="entry-header">
-            <div class="order-id-block">
-              <span class="ref-label">Order Reference</span>
-              <span class="ref-value">#JP-{{orderId}}</span>
+      @if (isLoading()) {
+        <div class="loading-state">Syncing your order history...</div>
+      } 
+      
+      @else if (orders().length > 0) {
+        @for (order of orders(); track order.orderId) {
+          <div class="order-entry">
+            <!-- Order Header -->
+            <div class="entry-header">
+              <div class="order-id-block">
+                <span class="ref-label">Order Reference</span>
+                <span class="ref-value">#JP-{{ order.orderId }}</span>
+              </div>
+              <div class="status-pill delivered">
+                <span class="dot"></span> {{ order.status }}
+              </div>
             </div>
-            <div class="status-pill delivered">
-              <span class="dot"></span> Delivered
-            </div>
-          </div>
 
-          <div class="entry-content">
-            <div class="product-gallery">
-              @for (item of items(); track item.variantId) {
-                <div class="product-thumb" [title]="item.name">
-                  <img [src]="item.imageUrl" alt="">
-                  <span class="qty-badge">{{ item.quantity }}</span>
+            <div class="entry-content">
+              <!-- Enriched Gallery -->
+              <div class="product-gallery">
+                @for (item of order.items; track item.orderItemId) {
+                  <div class="product-thumb" [title]="item.name">
+                    <!-- Now item.imageUrl is available directly -->
+                    <img [src]="imageBaseUrl + item.imageUrl" [alt]="item.name">
+                    <span class="qty-badge">{{ item.quantity }}</span>
+                  </div>
+                }
+              </div>
+
+              <div class="order-metrics">
+                <div class="metric">
+                  <span class="m-label">Total Amount</span>
+                  <span class="m-value">{{ order.totalAmount | currency }}</span>
                 </div>
-              }
-            </div>
-
-            <div class="order-metrics">
-              <div class="metric">
-                <span class="m-label">Total Amount</span>
-                <span class="m-value">{{ subtotal() | currency }}</span>
-              </div>
-              <div class="metric">
-                <span class="m-label">Purchased On</span>
-                <span class="m-value">{{ currentDateTime | date:'mediumDate' }}</span>
+                <div class="metric">
+                  <span class="m-label">Purchased On</span>
+                  <span class="m-value">{{ order.createdAt | date:'mediumDate' }}</span>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="entry-footer">
-            <div class="footer-links">
-              <a [routerLink]="['/order-summary']" class="link-item">
-                <i class="fa-solid fa-file-invoice"></i> View Invoice
-              </a>
-              <a href="#" class="link-item">
-                <i class="fa-solid fa-rotate-left"></i> Buy Again
-              </a>
+            <div class="entry-footer">
+              <div class="footer-links">
+                <!-- Pass orderId to view this specific invoice -->
+                <a [routerLink]="['/cart/orderSummary']" [queryParams]="{orderId: order.orderId}" class="link-item">
+                  <i class="fa-solid fa-file-invoice"></i> View Invoice
+                </a>
+                <a href="#" class="link-item">
+                  <i class="fa-solid fa-rotate-left"></i> Buy Again
+                </a>
+              </div>
+              <button class="btn-track">Track Package</button>
             </div>
-            <button class="btn-track">Track Package</button>
           </div>
-        </div>
-      } @else {
+        }
+      } 
+      
+      @else {
         <div class="empty-state">
-          <div class="icon-circle">
-            <i class="fa-solid fa-bag-shopping"></i>
-          </div>
+          <i class="fa-solid fa-bag-shopping"></i>
           <h2>No orders found</h2>
-          <p>You haven't placed any orders yet. Start shopping to see them here.</p>
-          <button class="btn-primary" [routerLink]="['/']">Browse Products</button>
+          <button class="btn-primary" routerLink="/">Browse Products</button>
         </div>
       }
     </div>

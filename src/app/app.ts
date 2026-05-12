@@ -2,7 +2,7 @@ import { Component, inject, computed, signal, OnInit , ViewChild, ElementRef } f
 import { RouterOutlet, RouterLink, RouterLinkActive, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { CartService } from './cart/cart.service';
+import { CartService } from './services/cart.service';
 import { CategoryService } from './services/category.service'; 
 
 @Component({
@@ -19,6 +19,8 @@ export class AppComponent implements OnInit {
   // Create a Signal to store categories
   categories = signal<any[]>([]);
 
+  cartCount = this.cartService.cartCount;
+
   constructor(private router: Router) {}
 
   ngOnInit(): void {
@@ -27,6 +29,8 @@ export class AppComponent implements OnInit {
       next: (data) => this.categories.set(data),
       error: (err) => console.error('Error fetching categories:', err)
     });
+    // this.cartService.refreshCart();
+    // console.log(this.cartCount);
   }
 
   handleUserClick(): void {
@@ -38,9 +42,6 @@ export class AppComponent implements OnInit {
     }
   }
 
-  cartCount = computed(() => 
-    this.cartService.items().reduce((acc, item) => acc + item.quantity, 0)
-  );
 
 
 @ViewChild('searchField') searchField!: ElementRef;

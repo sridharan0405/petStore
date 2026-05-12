@@ -1,6 +1,7 @@
 import { Component, OnInit} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterModule } from '@angular/router';
+import { CartService } from '../services/cart.service';
 import { ProductService } from '../services/product.service';
 import { signal } from '@angular/core';
 
@@ -19,6 +20,7 @@ export class CategoryComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private productService: ProductService,
+    private cartService: CartService
   ) {}
 
   ngOnInit() {
@@ -27,6 +29,7 @@ export class CategoryComponent implements OnInit {
       
       if (id) {
         this.categoryId = id;
+        this.cartService.refreshCart();
         this.loadProducts(this.categoryId);
       }
     });

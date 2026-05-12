@@ -76,8 +76,16 @@
   font-size: 1.25rem;
   font-weight: 700;
   color: var(--dark);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.2rem;
 }
+
+.item-id-badge {
+  color: #64748b;
+  font-size: 0.9rem;
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
 
 /* --- Quantity Controls --- */
 .quantity-controls {
@@ -100,6 +108,31 @@
   font-weight: bold;
   cursor: pointer;
   box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-qty:hover:not(:disabled) {
+  background: var(--dark);
+  color: white;
+}
+
+/* --- UPDATED: Disabled State for Plus Icon --- */
+.btn-qty:disabled {
+  background: #e2e8f0;
+  color: #94a3b8;
+  cursor: not-allowed;
+  box-shadow: none;
+  opacity: 0.6;
+}
+
+.qty-value {
+  font-weight: 700;
+  color: var(--primary);
+  min-width: 30px;
+  text-align: center;
 }
 
 /* --- Price & Actions --- */
@@ -124,6 +157,12 @@
   height: 40px;
   border-radius: 10px;
   cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-remove:hover {
+  background: #ef4444;
+  color: white;
 }
 
 /* --- Summary Sidebar --- */
@@ -168,6 +207,7 @@ hr {
   border: 0;
   border-top: 1px solid var(--primary);
   margin: 1.5rem 0;
+  opacity: 0.2;
 }
 
 .summary-row.total {
@@ -192,6 +232,8 @@ hr {
 
 .btn-checkout:hover {
   background: var(--dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(75, 36, 6, 0.2);
 }
 
 .btn-back {
@@ -249,16 +291,6 @@ hr {
   margin-bottom: 2rem;
 }
 
-.no-data .btn-back {
-  padding: 0.8rem 2.5rem;
-  font-size: 1rem;
-  transition: var(--transition);
-}
-
-.no-data .btn-back:hover {
-  box-shadow: 0 4px 12px rgba(75, 36, 6, 0.2);
-}
-
 /* --- Responsive Adjustments --- */
 @media (max-width: 1024px) {
   .cart-content {
@@ -270,6 +302,10 @@ hr {
     grid-template-columns: auto 1fr;
     grid-template-rows: auto auto;
     gap: 1rem;
+  }
+
+  .quantity-controls {
+    margin: 0;
   }
 
   .item-actions {
